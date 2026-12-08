@@ -246,7 +246,7 @@ public class EclipseJavaCodeCompiler implements CodeCompiler {
 	 if (referencedProject == null) {
 	 FileSpace.Assembly assembly = assemblyMap.get(referencedProjectAssembly);
 	 String assemblyName = Assembly.VH(assembly);
-	 System.out.printf("没有创建 assemblyName %s id: %s\n ", assemblyName, referencedProjectAssembly);
+	 System.out.printf("assemblyName %s id: %s was not created\n ", assemblyName, referencedProjectAssembly);
 	 continue;
 	 }
 	 project.addProjectReferences(referencedProject);
@@ -423,7 +423,7 @@ public class EclipseJavaCodeCompiler implements CodeCompiler {
 	 args[count] = arg;
 	 count++;
 	 }
-	 AppLog.println_d("编译 assemblyName%s\n\t%s\n", project.assemblyName, Arrays.toString(args));
+	 AppLog.println_d("Compiling assemblyName %s\n\t%s\n", project.assemblyName, Arrays.toString(args));
 	
 	 PrintWriter outWriter = new PrintWriter(System.out);
 	 EcjCompilerImpl  compile = new EcjCompilerImpl(outWriter, outWriter, false);
@@ -431,7 +431,7 @@ public class EclipseJavaCodeCompiler implements CodeCompiler {
 	 // compile.configure(projectArgs.toArray(new String[projectArgs.size()]));
 	
 	 compile.compile(args);
-	 AppLog.println_d("编译完成");
+	 AppLog.println_d("Compilation finished");
 	
 	 project.completed();
 	 }

@@ -61,7 +61,7 @@ public class AndroidManifestParser extends Configuration<AndroidManifestParser> 
 			return new AndroidManifestParser(path);
 		}
 		catch (Exception e) {
-			Log.e("AndroidManifestParser", "创建AndroidManifestParser()", e);
+			Log.e("AndroidManifestParser", "Creating AndroidManifestParser()", e);
 		}
 		return this;
 	}
@@ -256,7 +256,7 @@ public class AndroidManifestParser extends Configuration<AndroidManifestParser> 
 			androidManifestParser.close();
 		}
 		catch (Exception e) {}
-		System.out.println("退出6");
+		System.out.println("Exit 6");
 		
 	}
 

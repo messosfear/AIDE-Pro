@@ -82,7 +82,7 @@
 		<TextView
 			android:layout_width="match_parent"
 			android:layout_height="wrap_content"
-			android:text="字体风格"/>
+			android:text="Font style"/>
 
 		<RadioGroup
 			android:orientation="horizontal"
@@ -93,25 +93,25 @@
 			<RadioButton
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="常规"
+				android:text="Normal"
 				android:id="@+id/typeface_style_radio_normal"/>
 
 			<RadioButton
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="粗体"
+				android:text="Bold"
 				android:id="@+id/typeface_style_radio_bold"/>
 
 			<RadioButton
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="斜体"
+				android:text="Italic"
 				android:id="@+id/typeface_style_radio_italic"/>
 
 			<RadioButton
 				android:layout_width="wrap_content"
 				android:layout_height="wrap_content"
-				android:text="粗体+斜体"
+				android:text="Bold+Italic"
 				android:id="@+id/typeface_style_radio_bold_italic"/>
 
 		</RadioGroup>

@@ -763,7 +763,7 @@ public class NdkBuildService {
 								}
 
 								if (cmakeVersionString.startsWith("3.31") && ndkVersionInt <= 24) {
-									cmakeBuild.addErrorInfo("cmake 3.31 时，Ndk必须高于 ndk-24");
+									cmakeBuild.addErrorInfo("With cmake 3.31, the NDK must be newer than ndk-24");
 								}
 							}
 						}
@@ -867,10 +867,10 @@ public class NdkBuildService {
 						}
 
 						if (cmakeVersionString.startsWith("3.31") && ndkVersionInt <= 24) {
-							cmakeBuild.addErrorInfo("cmake 3.31 时，Ndk必须高于 ndk-24");
-							cmakeBuild.addErrorInfo("请在CMakeLists.txt同目录下，创建cmake.properties文件 ");
+							cmakeBuild.addErrorInfo("With cmake 3.31, the NDK must be newer than ndk-24");
+							cmakeBuild.addErrorInfo("Create a cmake.properties file next to CMakeLists.txt ");
 							cmakeBuild.addErrorInfo(
-								"支持 cmake.version cmake.cppFlags android.ndkVersion android.minSdkVersion");
+								"Supported keys: cmake.version cmake.cppFlags android.ndkVersion android.minSdkVersion");
 
 							List<String> cmakeCommandList = cmakeBuild.getCmakeCommandList();
 							cmakeBuild.addErrorInfo(String.valueOf(cmakeCommandList));

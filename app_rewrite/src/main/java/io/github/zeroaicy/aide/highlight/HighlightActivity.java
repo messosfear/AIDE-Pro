@@ -81,9 +81,9 @@ public class HighlightActivity extends ThemedActionbarActivity
 
 		actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
 
-		actionBar.addTab(actionBar.newTab().setText("亮主题高亮配置").setTag("p1").setTabListener(this));
+		actionBar.addTab(actionBar.newTab().setText("Light theme highlighting").setTag("p1").setTabListener(this));
 
-		actionBar.addTab(actionBar.newTab().setText("暗主题高亮配置").setTag("p2").setTabListener(this));
+		actionBar.addTab(actionBar.newTab().setText("Dark theme highlighting").setTag("p2").setTabListener(this));
 
 		if (!ZeroAicySetting.isLightTheme()) {
 			actionBar.getTabAt(1).select();
@@ -135,12 +135,12 @@ public class HighlightActivity extends ThemedActionbarActivity
 	public boolean onCreateOptionsMenu(Menu menu) {
 		//SubMenu sm = menu.addSubMenu("还原": "Restore");
 		Menu sm = menu;
-		sm.add("还原亮主题").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+		sm.add("Reset light theme").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
 
 			@Override
 			public boolean onMenuItemClick(MenuItem menuItem) {
 				CodeTheme.restore(true);
-				showToast("亮主题已还原，字体风格未还原");
+				showToast("Light theme reset (font styles were not reset)");
 
 				onTabSelected(getActionBar().getSelectedTab(), null);
 				HighlightActivity.this.adapter.notifyDataSetInvalidated();
@@ -149,14 +149,14 @@ public class HighlightActivity extends ThemedActionbarActivity
 			}
 		});
 
-		sm.add("还原暗主题").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+		sm.add("Reset dark theme").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
 			@Override
 			public boolean onMenuItemClick(MenuItem menuItem) {
 				CodeTheme.restore(false);
 
 				onTabSelected(getActionBar().getSelectedTab(), null);
 
-				showToast("已还原暗主题，字体风格未还原");
+				showToast("Dark theme reset (font styles were not reset)");
 
 				HighlightActivity.this.adapter.notifyDataSetInvalidated();
 
@@ -173,7 +173,7 @@ public class HighlightActivity extends ThemedActionbarActivity
 	 public boolean onCreateOptionsMenu2(Menu menu) {
 	 //SubMenu sm = menu.addSubMenu("还原": "Restore");
 	 Menu sm = menu;
-	 sm.add("还原").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
+	 sm.add("Reset").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
 	
 	 @Override
 	 public boolean onMenuItemClick(MenuItem p1) {
@@ -188,7 +188,7 @@ public class HighlightActivity extends ThemedActionbarActivity
 	
 	
 	
-	 sm.add("还原亮/暗").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
+	 sm.add("Reset light/dark").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
 	
 	 @Override
 	 public boolean onMenuItemClick(MenuItem p1) {
@@ -213,7 +213,7 @@ public class HighlightActivity extends ThemedActionbarActivity
 	
 	
 	
-	 sm.add("复制配置": "Copy configuration").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
+	 sm.add("Copy configuration": "Copy configuration").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
 	
 	 @Override
 	 public boolean onMenuItemClick(MenuItem p1) {
@@ -239,7 +239,7 @@ public class HighlightActivity extends ThemedActionbarActivity
 	 });
 	
 	
-	 sm.add("导入配置": "Import configuration").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
+	 sm.add("Import configuration": "Import configuration").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
 	
 	 @Override
 	 public boolean onMenuItemClick(MenuItem p1) {
@@ -255,7 +255,7 @@ public class HighlightActivity extends ThemedActionbarActivity
 	 new AlertDialog.Builder(HighlightActivity.this)
 	 .setTitle(p1.getTitle())
 	 .setView(view)
-	 .setPositiveButton("导入": "Import", null)
+	 .setPositiveButton("Import": "Import", null)
 	 .setNegativeButton(android.R.string.cancel, null)
 	 .create();
 	 dialog.getWindow().setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_STATE_VISIBLE);

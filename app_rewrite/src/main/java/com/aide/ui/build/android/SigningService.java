@@ -322,7 +322,7 @@ public class SigningService {
 			String message = "Failed to open signingConfig from build.gradle. Use alternative signing?\n";
 			if (unused instanceof UnrecoverableKeyException) {
 				if (unused.getMessage().startsWith("checksum mismatch")) {
-					message = "签名文件配置错误\n" + message;
+					message = "Signing keystore configuration error\n" + message;
 				}
 			}
 			MessageBox.rN(ServiceContainer.getMainActivity(), "Build Error", message, new a(this, storePath, runnable), (Runnable) null);

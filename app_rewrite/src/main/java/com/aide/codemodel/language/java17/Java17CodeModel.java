@@ -129,7 +129,7 @@ public class Java17CodeModel implements CodeModel {
 			if (referencedProject == null) {
 				FileSpace.Assembly assembly = assemblyMap.get(referencedProjectAssembly);
 				String assemblyName = FileSpace.Assembly.VH(assembly);
-				System.out.printf("没有创建 assemblyName %s id: %s\n ", assemblyName, referencedProjectAssembly);
+				System.out.printf("assemblyName %s id: %s was not created\n ", assemblyName, referencedProjectAssembly);
 				continue;
 			}
 			project.addProjectReferences(referencedProject);

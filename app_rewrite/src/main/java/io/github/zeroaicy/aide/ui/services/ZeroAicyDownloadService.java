@@ -69,18 +69,18 @@ public class ZeroAicyDownloadService extends DownloadService {
 		}
 
 		if ("This project contains native code.".equals(describe)) {
-			describe = "此项目包含本机代码";
+			describe = "This project contains native code";
 		}
 
 		if (ndkInstallType == NdkConfiguration.NdkInstallType.NOT_INSTALLED) {
-			describe += "\n\n请使用下列网址安装\nhttps://github.com/ZeroAicy/AIDE-Ndk-Install\n\nhttps://gitee.com/ZeroAicy/AIDE-Ndk-Install";
+			describe += "\n\nInstall the NDK from one of these links\nhttps://github.com/ZeroAicy/AIDE-Ndk-Install\n\nhttps://gitee.com/ZeroAicy/AIDE-Ndk-Install";
 			MessageBox.BT(activity, "Native development (C/C++)", describe);
 			return;
 		}
 
 		if (Build.VERSION.SDK_INT >= 29) {
 			if (ServiceContainer.isX86()) {
-				MessageBox.BT(activity, "Native development (C/C++)", describe + "\n\n运行Android 10及以上版本的X86设备不支持本机开发");
+				MessageBox.BT(activity, "Native development (C/C++)", describe + "\n\nNative development is not supported on x86 devices running Android 10 or later");
 				return;
 			}
 

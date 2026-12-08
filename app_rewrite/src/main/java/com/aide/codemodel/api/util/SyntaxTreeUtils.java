@@ -186,7 +186,7 @@ public class SyntaxTreeUtils {
 										  syntaxTree.getStartColumn(errorNode), 
 										  syntaxTree.getEndLine(errorNode), 
 										  syntaxTree.getEndColumn(errorNode), 
-										  "具有多个泛型类型 </C>" + syntaxTree.getIdentifierString(errorNode) + "<//C>", 20);
+										  "Has multiple generic types </C>" + syntaxTree.getIdentifierString(errorNode) + "<//C>", 20);
 							// UnknownEntityException
 							throw new UnknownEntityException();
 						}
@@ -255,7 +255,7 @@ public class SyntaxTreeUtils {
 				}
 			}
 		}
-		AppLog.println_e("未知表达式: ");
+		AppLog.println_e("Unknown expression: ");
 		SyntaxTreeUtils.printNode(syntaxTree, varRootNode);
 
 		throw new UnknownEntityException();

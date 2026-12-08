@@ -1,0 +1,357 @@
+import javax.xml.parsers.DocumentBuilderFactory
+import javax.xml.transform.TransformerFactory
+import javax.xml.transform.dom.DOMSource
+import javax.xml.transform.stream.StreamResult
+
+// Gradle build used by CI. The modules in the repository root are built by AIDE+ on device;
+// this project combines them into a single application module.
+plugins {
+    id 'com.android.application' version '8.5.2'
+}
+
+def root = rootDir.parentFile
+// AGP 8 rejects the package attribute that AIDE+ needs, so build from a copy without it.
+def manifestCopy = layout.buildDirectory.file('generated/ci-manifest/AndroidManifest.xml').get().asFile
+manifestCopy.parentFile.mkdirs()
+manifestCopy.text = new File(root, 'app_rewrite/src/main/AndroidManifest.xml').getText('UTF-8').replaceFirst(/\s+package="[^"]*"/, '')
+
+// AIDE+ tolerates resources that aapt2 rejects, so each module's res is built from a cleaned copy:
+// - a resource defined in several files of one values dir keeps only its last definition (by file name);
+// - top-level attrs listed in dropAttrs are removed (androidx declares them again inside its styleables).
+def cleanedRes = { String module, List<String> dropAttrs = [] ->
+    def out = layout.buildDirectory.dir("generated/ci-res/$module").get().asFile
+    project.sync {
+        from "$root/$module/src/main/res"
+        into out
+    }
+    out.listFiles().findAll { it.directory && it.name.startsWith('values') }.each { dir ->
+        def docs = dir.listFiles().findAll { it.name.endsWith('.xml') }.sort { it.name }.collectEntries { f ->
+            [(f): DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(f)]
+        }
+        def lastOwner = [:]
+        docs.each { f, doc ->
+            def nodes = doc.documentElement.childNodes
+            (0..<nodes.length).each { i ->
+                def n = nodes.item(i)
+                if (n.nodeType != org.w3c.dom.Node.ELEMENT_NODE || n.nodeName == 'public') return
+                if (n.nodeName == 'attr' && dropAttrs.contains(n.getAttribute('name'))) return
+                def type = n.nodeName == 'item' ? n.getAttribute('type') : n.nodeName
+                lastOwner[type + '/' + n.getAttribute('name')] = n
+            }
+        }
+        docs.each { f, doc ->
+            def rootEl = doc.documentElement
+            def removed = (0..<rootEl.childNodes.length).collect { rootEl.childNodes.item(it) }.findAll { n ->
+                if (n.nodeType != org.w3c.dom.Node.ELEMENT_NODE || n.nodeName == 'public') return false
+                def type = n.nodeName == 'item' ? n.getAttribute('type') : n.nodeName
+                !lastOwner.get(type + '/' + n.getAttribute('name')).is(n)
+            }
+            if (removed) {
+                removed.each { rootEl.removeChild(it) }
+                TransformerFactory.newInstance().newTransformer().transform(new DOMSource(doc), new StreamResult(f))
+            }
+        }
+    }
+    out
+}
+
+def baseRes = cleanedRes('appAideBase', ['fontProviderFetchStrategy', 'fontProviderFetchTimeout', 'fontStyle'])
+def rewriteRes = cleanedRes('app_rewrite')
+def flavorRes = cleanedRes('app_flavor')
+
+// Prebuilt jars are sorted into what AGP can consume:
+// - jars holding classes.dex are not dexed by AGP; their dex files are appended to the APK by ciApk<Variant>;
+// - class jars are repacked, because some (e.g. prefab-plugin) have malformed directory entries;
+// - resource jars are unpacked into assets / jniLibs / java resources source dirs.
+def jarsOf = { String dir -> (new File(root, dir).listFiles()?.findAll { it.name.endsWith('.jar') } ?: []).sort { it.name } }
+def isDexJar = { File jar -> new java.util.zip.ZipFile(jar).withCloseable { z -> z.entries().any { it.name.endsWith('.dex') } } }
+def repackedJar = { File jar ->
+    def out = layout.buildDirectory.file("generated/ci-jars/${jar.parentFile.parentFile.name}/${jar.parentFile.name}/${jar.name}").get().asFile
+    out.parentFile.mkdirs()
+    new java.util.zip.ZipFile(jar).withCloseable { z ->
+        new java.util.zip.ZipOutputStream(new FileOutputStream(out)).withCloseable { zos ->
+            z.entries().findAll { !it.directory }.each { e ->
+                zos.putNextEntry(new java.util.zip.ZipEntry(e.name))
+                z.getInputStream(e).withCloseable { zos << it }
+                zos.closeEntry()
+            }
+        }
+    }
+    out
+}
+def classJars = { List<String> dirs -> files(dirs.collectMany { jarsOf(it) }.findAll { !isDexJar(it) }.collect { repackedJar(it) }) }
+def dexJars = ['app_rewrite/libs', 'app_rewrite/AS', 'appAideBase/libs', 'app_rewrite/runtime', 'appAideBase/runtime']
+        .collectMany { jarsOf(it) }.findAll { isDexJar(it) }
+
+def unpackedResources = { String module ->
+    def out = layout.buildDirectory.dir("generated/ci-resources/$module").get().asFile
+    project.delete(out)
+    jarsOf("$module/resources").each { jar ->
+        def tree = zipTree(jar)
+        project.copy {
+            from(tree) { include 'assets/**'; eachFile { path = path - 'assets/' } }
+            into "$out/assets"
+            includeEmptyDirs = false
+        }
+        project.copy {
+            from(tree) { include 'lib/**/*.so'; eachFile { path = path - 'lib/' } }
+            into "$out/jniLibs"
+            includeEmptyDirs = false
+        }
+        project.copy {
+            from(tree) { exclude 'assets/**', 'lib/**', 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/MANIFEST.MF' }
+            into "$out/resources"
+            includeEmptyDirs = false
+        }
+    }
+    out
+}
+// Java resources of the dex jars (e.g. ECJ's parser tables), which the appended dex files load at runtime.
+def dexJarResources = layout.buildDirectory.dir('generated/ci-resources/dex-jars').get().asFile
+project.delete(dexJarResources)
+dexJars.each { jar ->
+    project.copy {
+        from(zipTree(jar)) { exclude '**/*.dex', 'META-INF/com/android/**', 'META-INF/*.SF', 'META-INF/*.RSA', 'META-INF/*.DSA', 'META-INF/MANIFEST.MF' }
+        into dexJarResources
+        includeEmptyDirs = false
+    }
+}
+def baseResources = unpackedResources('appAideBase')
+def rewriteResources = unpackedResources('app_rewrite')
+
+// The prebuilt AIDE+ dex has the resource ids of appAideBase/R.txt inlined, so aapt2 must keep them.
+def appId = 'io.github.zeroaicy.aide'
+def stableIds = layout.buildDirectory.file('generated/ci-stable-ids.txt').get().asFile
+def publicNames = [:]
+(new File(root, 'appAideBase/src/main/res/values/public.xml').getText('UTF-8') =~ /<public type="([^"]+)" name="([^"]+)"/).each { m ->
+    publicNames["${m[1]}/${m[2].replace('.', '_')}"] = m[2]
+}
+stableIds.text = new File(root, 'appAideBase/R.txt').readLines()
+        .collect { it.trim().split(/\s+/) }
+        .findAll { it.length == 4 && it[0] == 'int' && it[1] != 'styleable' }
+        .collect { it[1..3] }
+        .collect { type, name, id ->
+            // R.txt flattens dots to underscores; styles outside public.xml use dotted names.
+            def resName = publicNames["$type/$name"] ?: (type == 'style' ? name.replace('_', '.') : name)
+            "$appId:$type/$resName = $id"
+        }
+        .join('\n') + '\n'
+
+def abi = (findProperty('targetAbi') ?: 'arm64-v8a').toString()
+
+android {
+    namespace 'com.aide.ui.rewrite'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId appId
+        minSdk 24
+        targetSdk 34
+        versionCode 2008210017
+        versionName '2.3.3.8-alpha01'
+        multiDexEnabled true
+        ndk {
+            abiFilters abi
+        }
+    }
+
+    flavorDimensions = ['edition']
+    productFlavors {
+        aide {
+            dimension 'edition'
+        }
+    }
+
+    sourceSets {
+        main {
+            manifest.srcFile manifestCopy
+            java.srcDirs = ["$root/app_rewrite/src/main/java", "$root/app_flavor/src/main/java"]
+            res.srcDirs = [baseRes]
+            assets.srcDirs = ["$baseResources/assets"]
+            jniLibs.srcDirs = ["$baseResources/jniLibs"]
+            resources.srcDirs = ["$baseResources/resources", dexJarResources]
+        }
+        // Resource overlays: appAideBase < app_rewrite < app_flavor
+        aide {
+            manifest.srcFile "$root/app_flavor/src/main/AndroidManifest.xml"
+            res.srcDirs = [rewriteRes]
+            assets.srcDirs = ["$rewriteResources/assets"]
+            jniLibs.srcDirs = ["$rewriteResources/jniLibs"]
+            resources.srcDirs = ["$rewriteResources/resources"]
+        }
+        debug {
+            res.srcDirs = [flavorRes]
+        }
+        release {
+            res.srcDirs = [flavorRes]
+        }
+    }
+
+    signingConfigs {
+        debug {
+            keyAlias 'androiddebug'
+            keyPassword '123789456'
+            storePassword '123789456'
+            storeFile file("$root/app_flavor/debug.jks")
+        }
+        release{
+			keyAlias "AIDE+"
+			keyPassword "123789456"
+			storePassword "123789456"
+			storeFile file("$root/app_flavor/release.jks")
+		}
+    }
+
+    buildTypes {
+        debug {
+            signingConfig signingConfigs.debug
+        }
+        release {
+            // Signed with the repository's debug key for now.
+            signingConfig signingConfigs.release
+            // The prebuilt AIDE+ dex calls into these classes by name, so they must not be shrunk or renamed.
+            minifyEnabled false
+            shrinkResources false
+        }
+    }
+
+    androidResources {
+        additionalParameters += ['--stable-ids', stableIds.absolutePath]
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+    }
+
+    packaging {
+        // AIDE+ runs aapt2, zipalign etc. from the extracted native library directory.
+        jniLibs.useLegacyPackaging = true
+        resources {
+            pickFirsts += ['**']
+        }
+    }
+}
+
+dependencies {
+    implementation classJars(['appAideBase/libs', 'app_rewrite/libs', 'app_rewrite/AS', 'app_rewrite/libs-xml-completion'])
+    runtimeOnly classJars(['appAideBase/runtime', 'app_rewrite/runtime'])
+
+    compileOnly fileTree(dir: "$root/appAideBase/provider", include: ['*.jar'])
+    compileOnly fileTree(dir: "$root/app_rewrite/provider", include: ['*.jar'])
+
+    // appAideBase
+    implementation 'dev.rikka.shizuku:api:13.1.5'
+    implementation 'dev.rikka.shizuku:provider:13.1.5'
+    implementation 'androidx.browser:browser:1.6.0'
+    implementation 'androidx.drawerlayout:drawerlayout:1.2.0'
+    implementation 'androidx.legacy:legacy-support-v4:1.0.0'
+    implementation 'androidx.multidex:multidex:2.0.1'
+    implementation 'androidx.annotation:annotation:1.7.1'
+
+    // app_rewrite
+    compileOnly 'org.eclipse.jdt:ecj:3.39.0'
+    compileOnly 'org.eclipse.jgit:org.eclipse.jgit:7.0.0.202409031743-r'
+    compileOnly 'org.slf4j:slf4j-api:2.1.0-alpha1'
+    compileOnly 'commons-codec:commons-codec:1.3'
+    compileOnly 'com.googlecode.javaewah:JavaEWAH:1.2.3'
+    implementation 'androidx.core:core:1.13.0'
+    implementation 'androidx.preference:preference:1.2.1'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.0.0'
+    implementation 'net.margaritov.preference.colorpicker.ColorPickerPreference:ColorPickerPreference:1.0.0'
+    implementation 'androidx.collection:collection:1.4.0'
+    implementation 'com.android.tools:annotations:31.2.2'
+    implementation 'com.android.tools:common:31.2.2'
+    implementation 'com.android.tools.build:aapt2-proto:8.3.0-10880808'
+    implementation 'com.google.protobuf:protobuf-java:3.25.3'
+    implementation 'com.google.guava:guava:32.1.3-android'
+    implementation 'org.jetbrains:annotations:24.1.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:1.9.24'
+    implementation 'org.eclipse.platform:org.eclipse.text:3.14.100'
+    compileOnly 'org.osgi:org.osgi.framework:1.10.0'
+    implementation 'org.apache.maven:maven-model:3.9.1'
+    implementation 'org.codehaus.plexus:plexus-utils:3.5.1'
+    implementation 'org.bouncycastle:bcprov-jdk18on:1.79'
+    implementation 'com.android.tools.build:apksig:8.5.0-alpha07'
+    implementation 'com.google.prefab:api:2.1.0'
+}
+
+// Final APK: AGP's APK plus the prebuilt dex files (after AGP's own, so classes compiled from source
+// take precedence over their copies in the AIDE+ dex), re-aligned and re-signed.
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        def name = variant.name
+        def cap = name.capitalize()
+        def flavorDir = variant.flavorName
+        def buildTypeDir = variant.buildType
+        tasks.register("ciApk$cap") {
+            group = 'build'
+            description = "Builds the $name APK with the prebuilt AIDE+ dex files for $abi."
+            dependsOn "assemble$cap"
+            def outFile = layout.buildDirectory.file("outputs/ci/AIDE-Pro-$abi-${name}.apk").get().asFile
+            inputs.files(dexJars)
+            inputs.files(fileTree(layout.buildDirectory.dir("outputs/apk/$flavorDir/$buildTypeDir")) { include '*.apk' })
+            outputs.file(outFile)
+            doLast {
+                def buildTools = new File(android.sdkDirectory, "build-tools/${android.buildToolsVersion}")
+                def src = fileTree(layout.buildDirectory.dir("outputs/apk/$flavorDir/$buildTypeDir")) { include '*.apk' }.singleFile
+                def work = layout.buildDirectory.dir("intermediates/ci-apk/$name").get().asFile
+                project.delete(work)
+                work.mkdirs()
+                def unaligned = new File(work, 'unaligned.apk')
+                def aligned = new File(work, 'aligned.apk')
+
+                new java.util.zip.ZipFile(src).withCloseable { apk ->
+                    def dexCount = apk.entries().count { it.name ==~ /classes\d*\.dex/ }
+                    new java.util.zip.ZipOutputStream(new FileOutputStream(unaligned)).withCloseable { zos ->
+                        apk.entries().each { e ->
+                            if (e.name.startsWith('META-INF/') && (e.name ==~ /.*\.(SF|RSA|DSA|EC)$/ || e.name == 'META-INF/MANIFEST.MF')) return
+                            def copy = new java.util.zip.ZipEntry(e.name)
+                            if (e.method == java.util.zip.ZipEntry.STORED) {
+                                copy.method = java.util.zip.ZipEntry.STORED
+                                copy.size = e.size
+                                copy.compressedSize = e.size
+                                copy.crc = e.crc
+                            }
+                            zos.putNextEntry(copy)
+                            apk.getInputStream(e).withCloseable { zos << it }
+                            zos.closeEntry()
+                        }
+                        dexJars.each { jar ->
+                            new java.util.zip.ZipFile(jar).withCloseable { z ->
+                                z.entries().findAll { it.name ==~ /classes\d*\.dex/ }
+                                        .sort { (it.name.replaceAll(/\D/, '') ?: '1') as int }
+                                        .each { e ->
+                                            dexCount++
+                                            logger.lifecycle("classes${dexCount}.dex <- ${jar.name}!/${e.name}")
+                                            zos.putNextEntry(new java.util.zip.ZipEntry("classes${dexCount}.dex"))
+                                            z.getInputStream(e).withCloseable { zos << it }
+                                            zos.closeEntry()
+                                        }
+                            }
+                        }
+                    }
+                }
+
+                project.exec { commandLine "$buildTools/zipalign", '-f', '-p', '4', unaligned, aligned }
+                def signing = android.signingConfigs.debug
+                outFile.parentFile.mkdirs()
+                project.exec {
+                    commandLine "$buildTools/apksigner", 'sign',
+                            '--ks', signing.storeFile, '--ks-key-alias', signing.keyAlias,
+                            '--ks-pass', "pass:${signing.storePassword}", '--key-pass', "pass:${signing.keyPassword}",
+                            '--out', outFile, aligned
+                }
+                project.exec { commandLine "$buildTools/apksigner", 'verify', outFile }
+                logger.lifecycle("APK: $outFile")
+            }
+        }
+    }
+}
+
+tasks.matching { it.name ==~ /process.*Resources/ }.configureEach { inputs.file(stableIds) }

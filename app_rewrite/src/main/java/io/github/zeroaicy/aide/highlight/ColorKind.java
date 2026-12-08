@@ -8,49 +8,49 @@ public enum ColorKind {
 	/**
 	 * 编辑器颜色
 	 */
-	EDITOR_BACKGROUND("EditorBackground", "编辑器背景颜色", R.color.editor_background_light, R.color.editor_background),
+	EDITOR_BACKGROUND("EditorBackground", "Editor background", R.color.editor_background_light, R.color.editor_background),
 
-	EDITOR_SELECTION("EditorSelection", "已选文字背景颜色", R.color.editor_selection_material_light, R.color.editor_selection_material),
+	EDITOR_SELECTION("EditorSelection", "Selected text background", R.color.editor_selection_material_light, R.color.editor_selection_material),
 
 	/**
 	 * 代码高亮颜色
 	 */
 	// 常规文字颜色
-    PLAIN("Plain", "文字颜色", R.color.editor_syntax_plain_light, R.color.editor_syntax_plain, Typeface.NORMAL),
+    PLAIN("Plain", "Text", R.color.editor_syntax_plain_light, R.color.editor_syntax_plain, Typeface.NORMAL),
 
 	// BOLD -> BOLD_ITALIC
 	// 关键字颜色
-	KEYWORD("Keyword", "关键字颜色", R.color.editor_syntax_keyword_light, R.color.editor_syntax_keyword, Typeface.BOLD),
+	KEYWORD("Keyword", "Keyword", R.color.editor_syntax_keyword_light, R.color.editor_syntax_keyword, Typeface.BOLD),
 
     //标识符颜色
-	IDENTIFIER("Identifier", "标识符颜色", R.color.editor_syntax_identifier_light, R.color.editor_syntax_identifier, Typeface.NORMAL),
+	IDENTIFIER("Identifier", "Identifier", R.color.editor_syntax_identifier_light, R.color.editor_syntax_identifier, Typeface.NORMAL),
 
 	// ITALIC -> NORMAL
 	// 包名颜色
-    NAMESPACE_IDENTIFIER("Namespace/Package Identifier", "包名颜色", R.color.editor_syntax_package_light, R.color.editor_syntax_package, Typeface.NORMAL),
+    NAMESPACE_IDENTIFIER("Namespace/Package Identifier", "Package name", R.color.editor_syntax_package_light, R.color.editor_syntax_package, Typeface.NORMAL),
 
 	// 类型标识符颜色
-    TYPE_IDENTIFIER("Type Identifier", "类型标识符颜色", R.color.editor_syntax_type_light, R.color.editor_syntax_type, Typeface.NORMAL),
+    TYPE_IDENTIFIER("Type Identifier", "Type identifier", R.color.editor_syntax_type_light, R.color.editor_syntax_type, Typeface.NORMAL),
 
 	// "操作符颜色"
-	OPERATOR("Operator", "操作符颜色", R.color.editor_syntax_operator_light, R.color.editor_syntax_operator, Typeface.NORMAL),
+	OPERATOR("Operator", "Operator", R.color.editor_syntax_operator_light, R.color.editor_syntax_operator, Typeface.NORMAL),
 
 	// "括号、标点颜色"
-	SEPARATOR("Separator/Punctuator", "括号、标点颜色", R.color.editor_syntax_separator_light, R.color.editor_syntax_separator, Typeface.NORMAL),
+	SEPARATOR("Separator/Punctuator", "Brackets and punctuation", R.color.editor_syntax_separator_light, R.color.editor_syntax_separator, Typeface.NORMAL),
 
 	// "字符串、数字、布尔值颜色"
-	LITERAL("Literal", "字符串、数字、布尔值颜色", R.color.editor_syntax_literal_light, R.color.editor_syntax_literal, Typeface.NORMAL),
+	LITERAL("Literal", "Strings, numbers and booleans", R.color.editor_syntax_literal_light, R.color.editor_syntax_literal, Typeface.NORMAL),
 
 	// NORMAL -> ITALIC
 	// "代码注释颜色"
 	// -> #FF9B9B9B
-    COMMENT("Comment", "代码注释颜色", R.color.editor_syntax_comment_light, R.color.editor_syntax_comment, Typeface.ITALIC),
+    COMMENT("Comment", "Comment", R.color.editor_syntax_comment_light, R.color.editor_syntax_comment, Typeface.ITALIC),
 
 	// 扩展
-	UNUSED("Unused", "未使用变量颜色", R.color.editor_syntax_unused_light, R.color.editor_syntax_unused, Typeface.NORMAL),
+	UNUSED("Unused", "Unused variable", R.color.editor_syntax_unused_light, R.color.editor_syntax_unused, Typeface.NORMAL),
 
 	// 
-	ARGUMENT_IDENTIFIER("Argument Identifier", "参数标识符颜色", R.color.editor_syntax_argument_identifier_light, R.color.editor_syntax_argument_identifier, Typeface.ITALIC),
+	ARGUMENT_IDENTIFIER("Argument Identifier", "Parameter identifier", R.color.editor_syntax_argument_identifier_light, R.color.editor_syntax_argument_identifier, Typeface.ITALIC),
 
 	;
 

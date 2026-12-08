@@ -58,7 +58,7 @@ public class CrashActivity extends Activity {
 				}
 			}).setShowAsAction(MenuItem.SHOW_AS_ACTION_IF_ROOM);
 
-		menu.add("重启").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
+		menu.add("Restart").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener(){
 
 				@Override
 				public boolean onMenuItemClick( MenuItem p1 ) {

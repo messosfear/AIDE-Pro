@@ -260,7 +260,7 @@ public class ThreadPoolService implements ExecutorService, ThreadFactory {
 				StackTraceElement[] stackTraces = Thread.currentThread().getStackTrace();
 				String stackTrace = null;
 				if (stackTraces != null && stackTraces.length > 4) {
-					stackTrace = "来自"  + stackTraces[4];
+					stackTrace = "from "  + stackTraces[4];
 				}
 				setStackTrace(stackTrace);
 				setStackTraces(stackTraces);
@@ -291,7 +291,7 @@ public class ThreadPoolService implements ExecutorService, ThreadFactory {
 				this.runnable.run();
 			}
 			catch (Throwable e) {
-				AppLog.e("异步错误", this.stackTrace, e);
+				AppLog.e("Async error", this.stackTrace, e);
 			}
 			if (isDebug && isPrint) {
 				AppLog.d(TAG, "Group::run(): %sms ", Utils.nowTime() - nowTime);

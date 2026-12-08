@@ -115,7 +115,7 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
 			CompilationUnitDeclaration result = resolver.resolve9999(pathString);
 			if (result == null 
 				|| result.compilationResult == null) {
-				AppLog.println_d("没有解析 %s ", pathString);
+				AppLog.println_d("Not resolved: %s ", pathString);
 				return;
 			}
 			CategorizedProblem[] problems = result.compilationResult.getAllProblems();
@@ -450,14 +450,14 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
                 int kind = errorTable.getErrorKind(syntaxTree.getFile(), syntaxTree.getLanguage(), index);
 
                 if (kind == 300) {
-                    AppLog.d("JavaCodeAnalyzer:: 找到 静态方法 " + msg + " 在文件 " + syntaxTree.getFile().getPathString());
-                    AppLog.d("JavaCodeAnalyzer:: 位置(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
+                    AppLog.d("JavaCodeAnalyzer:: found static method " + msg + " in file " + syntaxTree.getFile().getPathString());
+                    AppLog.d("JavaCodeAnalyzer:: position(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
                     mains.add(new Main(syntaxTree.getFile(), syntaxTree.getLanguage(), startLine, startColumn, endLine, endColumn, msg));
                 } else {
-                    AppLog.d("JavaCodeAnalyzer:: 错误文件(" + syntaxTree.getFile().getPathString() + ")");
-                    AppLog.d("JavaCodeAnalyzer:: 位置(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
-                    AppLog.d("JavaCodeAnalyzer:: 类型 " + kind);
-                    AppLog.d("JavaCodeAnalyzer:: 信息 " + msg);
+                    AppLog.d("JavaCodeAnalyzer:: error file(" + syntaxTree.getFile().getPathString() + ")");
+                    AppLog.d("JavaCodeAnalyzer:: position(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
+                    AppLog.d("JavaCodeAnalyzer:: kind " + kind);
+                    AppLog.d("JavaCodeAnalyzer:: message " + msg);
                 }
                 index++;
             }
@@ -531,13 +531,13 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
 								archivePath.endsWith("rt.jar")) {
                                 if (!platformClassPaths.contains(archivePath)) {
                                     platformClassPaths.add(archivePath);
-                                    AppLog.d("JavaCompiler:: 添加平台类路径从 " + archivePath);
+                                    AppLog.d("JavaCompiler:: adding platform classpath from " + archivePath);
                                 }
                             } else {
                                 if (archivePath.endsWith(".jar") 
 									&& !classPaths.contains(archivePath)) {
                                     classPaths.add(archivePath);
-                                    AppLog.d("JavaCompiler:: 添加类路径从 " + archivePath);
+                                    AppLog.d("JavaCompiler:: adding classpath from " + archivePath);
                                 }
                             }
                         }
@@ -596,15 +596,15 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
 
                     String msg = problem.getMessage();
                     if (problem.isError()) {
-                        AppLog.d("JavaCodeAnalyzer:: ECJ 错误文件(" + syntaxTree.getFile().getPathString() + ")");
+                        AppLog.d("JavaCodeAnalyzer:: ECJ error file(" + syntaxTree.getFile().getPathString() + ")");
                         errorTable.Hw(syntaxTree.getFile(), syntaxTree.getLanguage(), line, column, line, endColumn, msg, 20);
                     } else {
-                        AppLog.d("JavaCodeAnalyzer:: ECJ 警告文件(" + syntaxTree.getFile().getPathString() + ")");
+                        AppLog.d("JavaCodeAnalyzer:: ECJ warning file(" + syntaxTree.getFile().getPathString() + ")");
                         errorTable.Hw(syntaxTree.getFile(), syntaxTree.getLanguage(), line, column, line, endColumn, msg, 49);
                     }
 
-                    AppLog.d("JavaCodeAnalyzer:: ECJ 位置(" + line + "," + column + "," + line + "," + endColumn + ")");
-                    AppLog.d("JavaCodeAnalyzer:: ECJ 信息 " + msg);
+                    AppLog.d("JavaCodeAnalyzer:: ECJ position(" + line + "," + column + "," + line + "," + endColumn + ")");
+                    AppLog.d("JavaCodeAnalyzer:: ECJ message " + msg);
                 }
             }
 			catch (Exception e) {
@@ -643,14 +643,14 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
                 int kind = errorTable.getErrorKind(syntaxTree.getFile(), syntaxTree.getLanguage(), index);
 
                 if (kind == 300) {
-                    AppLog.d("JavaCodeAnalyzer:: 找到 静态方法 " + msg + " 在文件 " + syntaxTree.getFile().getPathString());
-                    AppLog.d("JavaCodeAnalyzer:: 位置(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
+                    AppLog.d("JavaCodeAnalyzer:: found static method " + msg + " in file " + syntaxTree.getFile().getPathString());
+                    AppLog.d("JavaCodeAnalyzer:: position(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
                     mains.add(new Main(syntaxTree.getFile(), syntaxTree.getLanguage(), startLine, startColumn, endLine, endColumn, msg));
                 } else {
-                    AppLog.d("JavaCodeAnalyzer:: 错误文件(" + syntaxTree.getFile().getPathString() + ")");
-                    AppLog.d("JavaCodeAnalyzer:: 位置(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
-                    AppLog.d("JavaCodeAnalyzer:: 类型 " + kind);
-                    AppLog.d("JavaCodeAnalyzer:: 信息 " + msg);
+                    AppLog.d("JavaCodeAnalyzer:: error file(" + syntaxTree.getFile().getPathString() + ")");
+                    AppLog.d("JavaCodeAnalyzer:: position(" + startLine + "," + startColumn + "," + endLine + "," + endColumn + ")");
+                    AppLog.d("JavaCodeAnalyzer:: kind " + kind);
+                    AppLog.d("JavaCodeAnalyzer:: message " + msg);
                 }
                 index++;
             }
@@ -715,7 +715,7 @@ public class EclipseJavaCodeAnalyzer extends JavaCodeAnalyzer {
                         } else if (file.getPathString().toLowerCase().endsWith(".jar")) {
                             if (!classPaths.contains(file.getPathString())) {
                                 classPaths.add(file.getPathString());
-                                AppLog.d("JavaCompiler:: 添加外部类路径从 " + file.getPathString());
+                                AppLog.d("JavaCompiler:: adding external classpath from " + file.getPathString());
                             }
                         }
                     }

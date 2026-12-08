@@ -139,12 +139,12 @@ public class ContextUtil{
 		// 反射获取 mainThread 实例中的 mBoundApplication 字段
         ReflectPie ReflectBoundApplication = ReflectActivityThread.field("mBoundApplication");
 		// 获取 mBoundApplication 的 packageInfo 变量
-        if ( ReflectBoundApplication.get() == null ) throw new NullPointerException("mBoundApplicationObj 反射值空");
+        if ( ReflectBoundApplication.get() == null ) throw new NullPointerException("mBoundApplicationObj reflected value is null");
         Object packageInfoObj = ReflectBoundApplication.get("info");
 
 		// 反射调用 ContextImpl.createAppContext(ActivityThread mainThread, LoadedApk packageInfo)
-        if ( ReflectActivityThread.get() == null ) throw new NullPointerException("mainThreadObj 反射值空");
-        if ( packageInfoObj == null ) throw new NullPointerException("packageInfoObj 反射值空");
+        if ( ReflectActivityThread.get() == null ) throw new NullPointerException("mainThreadObj reflected value is null");
+        if ( packageInfoObj == null ) throw new NullPointerException("packageInfoObj reflected value is null");
 
 		ReflectPie ReflectContextImpl = ReflectPie.onClass("android.app.ContextImpl");
 		return ContextUtil.createAppContext = ReflectContextImpl.call("createAppContext", ReflectActivityThread.get(), packageInfoObj).get();

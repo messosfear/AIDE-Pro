@@ -151,7 +151,7 @@ public class ZeroAicyModel extends AIDEModel {
 			super.DW(p);
 		}catch(ArrayIndexOutOfBoundsException e){
 			// 过滤 数组越界 
-			AppLog.e("过滤已知bug", e);
+			AppLog.e("Filtering known bug", e);
 		}
 	}
 

@@ -107,7 +107,7 @@ public class OpenAideTermux implements KeyStrokeCommand, MenuCommand {
 
 		}
 		if (launchIntentForPackage == null) {
-			com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "运行错误", "AIDE-Termux未安装");
+			com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Run error", "AIDE-Termux is not installed");
 			return true;
 		}
 		

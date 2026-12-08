@@ -6,121 +6,121 @@
         android:summary="@string/preference_head_summary_application">
 
         <PreferenceCategory 
-			android:title="窗口"
-			android:summary="设置界面">
+			android:title="Window"
+			android:summary="Interface settings">
 			<SwitchPreference
-                android:title="启用侧滑栏"
+                android:title="Enable side drawer"
                 android:key="zero_aicy_enable_actionbar_drawer_layout"
-                android:summary="MainActivity重启生效"
+                android:summary="Takes effect after MainActivity restarts"
                 android:defaultValue="false" />
 
             <SwitchPreference
-                android:title="启用ActionBar TabSpinner模式"
+                android:title="Enable ActionBar TabSpinner mode"
                 android:key="zero_aicy_enable_actionbar_tab_spinner"
-                android:summary="重启生效"
+                android:summary="Takes effect after restart"
                 android:defaultValue="true" />
 			
             <SwitchPreference
-                android:title="启用非ActionBar搜索框模式"
+                android:title="Enable non-ActionBar search box mode"
                 android:key="zero_aicy_enable_no_use_tabs_searchbar"
-                android:summary="搜索框将悬浮在符号栏上面，重启生效"
+                android:summary="The search box floats above the symbol bar. Takes effect after restart"
                 android:defaultValue="true" />
 			
 			<SwitchPreference
-                android:title="主题跟随系统"
+                android:title="Follow system theme"
                 android:key="zero_aicy_enable_follow_system"
-                android:summary="系统是夜间模式时将跟随系统"
+                android:summary="Use dark theme when the system is in night mode"
                 android:defaultValue="true" />
 			<SwitchPreference
-                android:title="详细日志"
+                android:title="Verbose logging"
                 android:key="zero_aicy_enable_detailed_log"
-                android:summary="是否打印更详细的日志"
+                android:summary="Print more detailed logs"
                 android:defaultValue="true" />
 			<SwitchPreference
-				android:title="启用警告⚠️显示"
-				android:summary="显示编译器的警告内容"
+				android:title="Show warnings ⚠️"
+				android:summary="Show compiler warnings"
 				android:key="zero_aicy_enable_error_browser_show_warning"
 				android:defaultValue="true" />
 
         </PreferenceCategory>
 
 		<CheckBoxPreference 
-			android:title="修复代码分析进程崩溃(AIDL)" 
+			android:title="Fix code analysis process crashes (AIDL)" 
 			android:key="data_compression_enable" 
-			android:summary="建议开启，例如大项目，没有高亮等" 
+			android:summary="Recommended, e.g. for large projects or missing highlighting" 
 			android:dependency="data_compression_threshold"
 			android:defaultValue="true" />
 		<EditTextPreference
-			android:title="数据压缩阈值"
+			android:title="Data compression threshold"
 			android:key="data_compression_threshold"
 			android:defaultValue="1"
 			android:inputType="number"
-			android:summary="单位KB"
-			android:dialogTitle="单位KB" />
+			android:summary="Unit: KB"
+			android:dialogTitle="Unit: KB" />
 		<EditTextPreference
-			android:title="数据压缩等级"
+			android:title="Data compression level"
 			android:key="data_compression_level"
 			android:dependency="data_compression_threshold"
 			android:defaultValue="7"
 			android:numeric="integer"
 			android:inputType="number"
-			android:summary="以zip方式压缩等级越高，耗时越多，效果越多"
-			android:dialogTitle="数据压缩等级范围1-9" />
+			android:summary="Zip compression: higher levels take longer and compress more"
+			android:dialogTitle="Data compression level (1-9)" />
 
     </PreferenceScreen>
     <PreferenceScreen
         android:title="@string/preference_head_title_editor"
         android:summary="@string/preference_head_summary_editor">
 		<PreferenceCategory
-			android:title="代码高亮">
+			android:title="Syntax highlighting">
 			<Preference
-				android:title="代码高亮配置"
+				android:title="Syntax highlighting colors"
 				android:key="zero_aicy_preference_highlight" />
 		</PreferenceCategory>
 		<SwitchPreference
-			android:title="启用EclipseJavaFormat"
-			android:summary="启用ecj时建议用此格式化方案"
+			android:title="Enable EclipseJavaFormat"
+			android:summary="Recommended formatter when ecj is enabled"
 			android:key="zero_aicy_enable_eclipse_java_format"
 			android:defaultValue="true" />
 		<SwitchPreference
-			android:title="编辑器启用异步读取"
-			android:summary="异步加载文件--偶尔会闪退[原因待排\n建议开启自动保存15s]"
+			android:title="Load files asynchronously in the editor"
+			android:summary="Load files asynchronously. May occasionally crash (cause unknown)\nEnabling 15s autosave is recommended"
 			android:key="zero_aicy_enable_asyn_read"
 			android:defaultValue="false" />
 		<PreferenceCategory
-			android:title="自定义符号设置">
+			android:title="Custom symbol bar">
 
 			<EditTextPreference
-				android:hint="请填写xml符号"
+				android:hint="Enter XML symbols"
 				android:selectAllOnFocus="true"
-				android:title="自定义XML符号"
+				android:title="Custom XML symbols"
 				android:key="Myfz_project_Punctuation_xml"
-				android:summary="请填写xml编辑框下方的标点符号"
+				android:summary="Symbols shown below the XML editor"
 				android:defaultValue="&lt;\n&gt;\n / \n=\n \\ \n&quot; \n: \n@ \n+ \n( \n) \n; \n, \n. \n| \n&amp; \n! \n[ \n] \n{ \n} \n_ \n-"/>
 
 			<EditTextPreference
-				android:hint="请填写java符号"
+				android:hint="Enter Java symbols"
 				android:selectAllOnFocus="true"
-				android:title="自定义JAVA符号"
+				android:title="Custom Java symbols"
 				android:key="Myfz_project_Punctuation_java"
-				android:summary="请填写java代码编辑框下方的标点符号"
+				android:summary="Symbols shown below the Java editor"
 				android:defaultValue="{ \n} \n( \n) \n; \n, \n. \n= \n \\ \n&quot; \n| \n&amp; \n! \n[ \n] \n&lt; \n&gt; \n+ \n- \n/ \n* \n? \n: \n_"/>
 			<EditTextPreference
-				android:hint="请填写css符号"
+				android:hint="Enter CSS symbols"
 				android:selectAllOnFocus="true"
-				android:title="自定义CSS符号"
+				android:title="Custom CSS symbols"
 				android:key="Myfz_project_Punctuation_css"
-				android:summary="请填写css编辑框下方的标点符号"
+				android:summary="Symbols shown below the CSS editor"
 				android:defaultValue="{ \n} \n- \n: \n. \n; \n# \n% \n( \n) \n \\ \n&quot; \n' \n@ \n> \n= \n[ \n] \n/ \n* \n!"/>
 		</PreferenceCategory>
 		<PreferenceCategory
-            android:title="字体">
+            android:title="Font">
             <EditTextPreference
-                android:hint="字体路径，加载失败会删除，请自行备份"
+                android:hint="Font path. It is deleted if loading fails, so keep a backup"
                 android:selectAllOnFocus="true"
-                android:title="编辑框字体"
+                android:title="Editor font"
                 android:key="zero_aicy_customize_editor_font_path"
-                android:summary="留空则使用默认，字体加载失败会删除，请自行备份" />
+                android:summary="Leave empty for the default. The font is deleted if loading fails, so keep a backup" />
         </PreferenceCategory>
 		
 	</PreferenceScreen>
@@ -131,75 +131,75 @@
 		<PreferenceCategory
 			android:title="@string/preference_category_run">
 			<CheckBoxPreference 
-				android:title="使用Shizuku安装" 
+				android:title="Install with Shizuku" 
 				android:key="zero_aicy_enable_shizuku_installer" 
-				android:summary="使用Shizuku安装，使用优先级最低" 
+				android:summary="Install APKs with Shizuku (lowest priority)" 
 				android:defaultValue="false" />
 
 			<CheckBoxPreference 
-				android:title="自定义安装器" 
+				android:title="Custom installer" 
 				android:key="zero_aicy_enable_custom_installer" 
-				android:summary="是否使用自定义安装器" 
+				android:summary="Use a custom installer" 
 				android:defaultValue="false" />
 
 			<EditTextPreference
-				android:title="Apk安装"
+				android:title="APK installer"
 				android:key="zero_aicy_apk_install_package_name"
-				android:summary="APK安装器(包名)"
-				android:dialogTitle="设置Apk打开方式(包名)" />
+				android:summary="APK installer (package name)"
+				android:dialogTitle="Set the app that opens APKs (package name)" />
 
 			<CheckBoxPreference 
-				android:title="Java控制台宿主模式" 
+				android:title="Java console host mode" 
 				android:key="zero_aicy_enable_java_console_host_mode" 
-				android:summary="启用后，Java控制台支持继承AIDE的类(请自己添加仅编译AIDE的依赖)" 
+				android:summary="Lets Java console apps extend AIDE classes (add a compile-only AIDE dependency yourself)" 
 				android:defaultValue="false" />
 
 		</PreferenceCategory>
 
-		<PreferenceCategory android:title="构建">
+		<PreferenceCategory android:title="Build">
 
 			<SwitchPreference
-				android:title="启用adrt日志注入"
+				android:title="Enable adrt log injection"
 				android:key="zero_aicy_enable_adrt"
-				android:summary="仅影响debug构建，release无效，杀死AIDE并重新构建工程生效"
+				android:summary="Debug builds only. Kill AIDE and rebuild the project to apply"
 				android:defaultValue="false" />
 
 			<SwitchPreference
-				android:title="解除Java项目API限制"
-				android:summary="解除Java项目被限制API, 可以使用android.jar中类而不受限制" 
+				android:title="Remove Java project API restrictions"
+				android:summary="Lets Java projects use any class in android.jar" 
 				android:key="zero_aicy_remove_javaproject_api_limitations"
 				android:defaultValue="true" />
 
 			<SwitchPreference
-				android:title="重定义Apk构建路径"
+				android:title="Redirect APK output path"
 				android:key="zero_aicy_adjust_apk_build_path"
-				android:summary="重定义到工程/build/bin/"
+				android:summary="Output to [project]/build/bin/"
 				android:defaultValue="true" />
 			<EditTextPreference
-				android:title="Java项目Dex的minSdk"
-				android:summary="可以控制Java项目输出的dex，不填则跟随设备，重启生效，安卓项目请在build.gradle设置"
+				android:title="minSdk for Java project dex"
+				android:summary="Controls the dex output of Java projects. Empty uses the device version. Takes effect after restart. For Android projects set it in build.gradle"
 				android:key="zero_aicy_javaproject_min_sdk_level"
 				android:inputType="number"
-				android:dialogTitle="建议输入21及以上，一般为21 24 26 28等"  />
+				android:dialogTitle="21 or higher recommended, e.g. 21, 24, 26, 28"  />
 
 		</PreferenceCategory>
 
-		<PreferenceCategory android:title="新的Class解析库">
+		<PreferenceCategory android:title="New class reader library">
 			<SwitchPreference
-				android:title="启用新的Class解析库"
+				android:title="Enable the new class reader library"
 				android:key="useReaderClass"
-				android:summary="启用优化导入，Java8 API 功能依赖此库，重启后构建刷新生效(无报错不用)"
+				android:summary="Enables optimized imports; Java 8 API features depend on it. Takes effect after restart and rebuild (only needed if you see errors)"
 				android:defaultValue="true" />
 			<SwitchPreference
-				android:title="禁用接口默认方法(Java8 API)"
+				android:title="Disable interface default methods (Java 8 API)"
 				android:key="disableDefaultMethod"
-				android:summary="禁用则注释Java8 API，重启生效"
+				android:summary="Comments out Java 8 APIs. Takes effect after restart"
 				android:dependency="useReaderClass"
 				android:defaultValue="false" />
 			<SwitchPreference
-				android:title="禁用显示方法体代码"
+				android:title="Hide method body code"
 				android:key="disableMethodCode"
-				android:summary="禁用后不在显示方法体中的内容，重启生效"
+				android:summary="Method bodies are no longer shown. Takes effect after restart"
 				android:dependency="useReaderClass"
 				android:defaultValue="true" />
 
@@ -210,40 +210,40 @@
 
 	<!-- 工程设置 -->
 	<PreferenceScreen
-		android:title="工程设置">
+		android:title="Project settings">
 		<PreferenceCategory
-			android:title="工程设置">
+			android:title="Project settings">
 			<EditTextPreference
 				android:hint="io.github."
 				android:selectAllOnFocus="true"
-				android:title="包名前缀"
+				android:title="Package name prefix"
 				android:key="zero_aicy_project_setting_package_prefix"
-				android:summary="设置创建工程的包名前缀，留空则使用默认。包名规范：xxx.开发者名.应用名"
+				android:summary="Package name prefix for new projects. Leave empty for the default. Format: xxx.developer.app"
 				android:defaultValue="io.github." />
 			<EditTextPreference
-				android:hint="请填写内部存储(/storage/emulated/0)的相对路径"
+				android:hint="Path relative to internal storage (/storage/emulated/0)"
 				android:selectAllOnFocus="true"
-				android:title="自定义工程路径"
+				android:title="Custom projects path"
 				android:key="zero_aicy_project_default_home"
-				android:summary="请填写内部存储(/storage/emulated/0)的相对路径。默认路径：'/内部存储/AppProject' "
+				android:summary="Path relative to internal storage (/storage/emulated/0). Default: '/Internal storage/AppProject' "
 				android:defaultValue="AppProjects"/>
 		</PreferenceCategory>
 
 		<PreferenceCategory
-			android:title="添加新类">
+			android:title="New class">
 			<SwitchPreference
-				android:title="类头部注释"
+				android:title="Class header comment"
 				android:key="zero_aicy_enable_auto_class_comments"
-				android:summary="新建类时自动在开头添加一段注释"
+				android:summary="Add a comment at the top of new classes"
 				android:defaultValue="false" />
 			<EditTextPreference
 				android:selectAllOnFocus="true"
-				android:title="配置作者名称"
+				android:title="Author name"
 				android:key="zero_aicy_class_header_annotation_author_name" />
 			<EditTextPreference
 				android:hint="yyyy/MM/dd HH:mm"
 				android:selectAllOnFocus="true"
-				android:title="配置时间格式"
+				android:title="Date format"
 				android:key="zero_aicy_class_header_annotation_date_format"
 				android:defaultValue="yyyy/MM/dd HH:mm" />
 		</PreferenceCategory>
@@ -252,52 +252,52 @@
 
 	<!-- 实验室 -->
 	<PreferenceScreen
-		android:title="实验室"
-		android:summary="不稳定的功能">
+		android:title="Labs"
+		android:summary="Unstable features">
 
 		<SwitchPreference
-			android:title="启用aapt2"
+			android:title="Enable aapt2"
 			android:key="test_zero_aicy_enable_aapt2"
-			android:summary="不支持apktool反编译项目，需要特殊aapt2"
+			android:summary="Not supported for apktool-decompiled projects, which need a special aapt2"
 			android:defaultValue="true" />
 
 		<SwitchPreference
-			android:title="启用ViewBinding"
-			android:summary="已弃用，请在build.gradle中配置如下，在android{}中添加 buildFeatures{\n\tviewBinding true\n}"
+			android:title="Enable ViewBinding"
+			android:summary="Deprecated. Configure it in build.gradle instead by adding to android{}: buildFeatures{\n\tviewBinding true\n}"
 			android:key="test_zero_aicy_enable_view_binding"
 			android:dependency="test_zero_aicy_enable_aapt2"
 			android:defaultValue="false" />
 
 		<SwitchPreference
-			android:title="ViewBinding使用AndroidX"
-			android:summary="已弃用，请在build.gradle中配置如下，在android{}中添加 buildFeatures{\n\tuseAndroidx true\n}"
+			android:title="ViewBinding uses AndroidX"
+			android:summary="Deprecated. Configure it in build.gradle instead by adding to android{}: buildFeatures{\n\tuseAndroidx true\n}"
 			android:key="test_zero_aicy_enable_view_binding_use_androidx"
 			android:dependency="test_zero_aicy_enable_view_binding"
 			android:defaultValue="true" />
 
 		<SwitchPreference
-			android:title="启用DataBinding"
-			android:summary="需要添加databinding-runtime库依赖(弃用)"
+			android:title="Enable DataBinding"
+			android:summary="Requires the databinding-runtime dependency (deprecated)"
 			android:key="test_zero_aicy_enable_data_binding_use"
 			android:dependency="test_zero_aicy_enable_aapt2"
 			android:defaultValue="false" />
 
 		<SwitchPreference
-			android:title="启用构建Aab/Apks"
-			android:summary="未实现"
+			android:title="Enable building AAB/APKS"
+			android:summary="Not implemented"
 			android:key="test_zero_aicy_enable_build_aab_apks"
 			android:defaultValue="false" />
 		<SwitchPreference
-			android:title="启用自定义Apks签名"
-			android:summary="未实现"
+			android:title="Enable custom APKS signing"
+			android:summary="Not implemented"
 			android:key="test_zero_aicy_enable_custom_apkssign"
 			android:dependency="test_zero_aicy_enable_build_aab_apks"
 			android:defaultValue="false" />
-		<PreferenceCategory android:title="编译器实现">
+		<PreferenceCategory android:title="Compiler implementation">
 
 			<SwitchPreference
-				android:title="启用Eclipse Compiler For Java[ecj]"
-				android:summary="支持Java23[重启生效]，仅支持代码分析与编译，代码导航等仍是Java6"
+				android:title="Enable Eclipse Compiler for Java [ecj]"
+				android:summary="Supports Java 23 (takes effect after restart) for code analysis and compilation only; code navigation etc. remain Java 6"
 				android:key="test_zero_aicy_enable_eclipse_compiler_for_java"
 				android:defaultValue="false" />
 
@@ -306,29 +306,29 @@
 	</PreferenceScreen>
 
 	<PreferenceScreen
-        android:title="关于此版本"
-        android:summary="此版本简介">
+        android:title="About this version"
+        android:summary="Version info">
         <PreferenceCategory
-            android:title="联系与更新">
+            android:title="Contact and updates">
             <Preference
-                android:title="官方网站"
+                android:title="Official website"
                 android:key="zero_aicy_relationship_official_website"
                 android:summary="https://plus.androidide.cn" />
 			
             <Preference
-                android:title="QQ群"
+                android:title="QQ group"
                 android:key="zero_aicy_relationship_qq_group"
                 android:summary="487145957" />
 			<Preference
-                android:title="QQ频道"
+                android:title="QQ channel"
                 android:key="zero_aicy_relationship_qq_guild"
                 android:summary="r90h7p6zo6" />
 			<Preference
-                android:title="AIDE+开源地址-Github"
+                android:title="AIDE+ source code - GitHub"
                 android:key="zero_aicy_relationship_open_source_github"
                 android:summary="https://github.com/ZeroAicy/AIDE-Plus" />
 			<Preference
-                android:title="AIDE+开源地址-Gitee"
+                android:title="AIDE+ source code - Gitee"
                 android:key="zero_aicy_relationship_open_source_gitee"
                 android:summary="https://gitee.com/ZeroAicy/AIDE-Plus" />
 

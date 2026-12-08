@@ -161,7 +161,7 @@ public class D8TaskWrapper {
 			}
 			throw cause;
 		}
-		AppLog.d(TAG, "D8Task | D8BatchTask 退出正常");
+		AppLog.d(TAG, "D8Task | D8BatchTask exited normally");
 	}
 
 	private static void run(String className, String[] args, Map<String, String> environment,
@@ -210,11 +210,11 @@ public class D8TaskWrapper {
 
 		String error = errorStreamReader.getError();
 
-		String format = String.format("\nTask: %s -> 退出码 %s\nError:\n%s\n", className, process.exitValue(),
+		String format = String.format("\nTask: %s -> exit code %s\nError:\n%s\n", className, process.exitValue(),
 				error);
 
 		if (exitValue == 137) {
-			throw new OutOfMemoryError("r8 task exited code 137，可能是内存不足\n" + format);
+			throw new OutOfMemoryError("r8 task exited code 137, probably out of memory\n" + format);
 		}
 		throw new Error(format);
 

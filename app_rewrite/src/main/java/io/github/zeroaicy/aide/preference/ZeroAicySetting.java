@@ -73,10 +73,10 @@ public class ZeroAicySetting implements SharedPreferences.OnSharedPreferenceChan
 					List<String> singletonList = Collections.singletonList("--help");
 					try {
 						// 闪退会自动 
-						AppLog.d(TAG, "开始测试扩容库");
+						AppLog.d(TAG, "Testing the extended storage library");
 						D8TaskWrapper.runD8Task(singletonList, environment, true);
 					} catch (Throwable e) {
-						AppLog.e(TAG, "测试 扩容库是否可用 ", e);
+						AppLog.e(TAG, "Testing whether the extended storage library is usable ", e);
 					}
 				}
 			}
@@ -460,7 +460,7 @@ public class ZeroAicySetting implements SharedPreferences.OnSharedPreferenceChan
 	*/
 	public static void switchLastCompilerImplement(boolean isEnableEclipseCompilerForJava) {
 		String lastCompilerImplement = isEnableEclipseCompilerForJava ? "ecj" : "default";
-		AppLog.d(TAG, "切换编译器实现 -> %s", lastCompilerImplement);
+		AppLog.d(TAG, "Switching compiler implementation -> %s", lastCompilerImplement);
 		ZeroAicySetting.defaultSp.edit().putString("zero_aicy_compiler_implement", lastCompilerImplement).commit();
 	}
 

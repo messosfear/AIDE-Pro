@@ -172,9 +172,9 @@ public abstract class CrashAppLog implements Thread.UncaughtExceptionHandler {
 		 * 获取手机型号，系统版本，以及SDK版本
 		 */
 		try {
-			crashAppLog.put("手机型号:", android.os.Build.MODEL);
-			crashAppLog.put("系统版本", "" + android.os.Build.VERSION.SDK_INT);
-			crashAppLog.put("Android版本", android.os.Build.VERSION.RELEASE);
+			crashAppLog.put("Device model:", android.os.Build.MODEL);
+			crashAppLog.put("SDK version", "" + android.os.Build.VERSION.SDK_INT);
+			crashAppLog.put("Android version", android.os.Build.VERSION.RELEASE);
 
 			Field[] fields = Build.class.getFields();
 
@@ -245,7 +245,7 @@ public abstract class CrashAppLog implements Thread.UncaughtExceptionHandler {
 				@Override
 				public void run() {
 					Looper.prepare();
-					Toast.makeText(mContext, "异常日志保存在 " + CAHCE_CRASH_LOG + "目录", 1).show();
+					Toast.makeText(mContext, "Crash log saved in " + CAHCE_CRASH_LOG + " directory", 1).show();
 					Looper.loop();
 				}
 			}.start();

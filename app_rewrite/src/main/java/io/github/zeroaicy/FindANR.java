@@ -32,7 +32,7 @@ public class FindANR {
 						break;
 					case FIND_ANR:
 						//接收到FIND_ANR消息
-						Log.println("找到ANR: ");
+						Log.println("Found ANR: ");
 
 						break;
 

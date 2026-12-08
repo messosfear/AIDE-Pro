@@ -60,7 +60,7 @@ public class Aapt2TaskFromZeroAicy {
 			aaptServiceArgs = new AaptServiceArgs(task);
 
 			if (aaptServiceArgs.mainPackageName == null) {
-				return new AaptService$ErrorResult("没有找到主项目包名，请重新运行aapt2");
+				return new AaptService$ErrorResult("Main project package name not found, please run aapt2 again");
 			}
 			proxyAapt = proxyAapt2(aaptServiceArgs);
 		}
@@ -70,7 +70,7 @@ public class Aapt2TaskFromZeroAicy {
 		}
 
 		float diffTime = System.currentTimeMillis() - oldTime;
-		aaptServiceArgs.aaptLog.println("aapt2 总耗时: " + diffTime / 1000.0f + "s");
+		aaptServiceArgs.aaptLog.println("aapt2 total time: " + diffTime / 1000.0f + "s");
 		//日志不再使用，关闭流
 		aaptServiceArgs.aaptLog.close();
 
@@ -129,7 +129,7 @@ public class Aapt2TaskFromZeroAicy {
 			return generateRjavaError;
 		}
 
-		aaptServiceArgs.aaptLog.println("aapt2 生成R耗时: " + (System.currentTimeMillis() - genRjavaTimeMillis) + "ms");
+		aaptServiceArgs.aaptLog.println("aapt2 R generation time: " + (System.currentTimeMillis() - genRjavaTimeMillis) + "ms");
 
 		// ViewBinding
 		if (aaptServiceArgs.isEnableViewBinding()) {
@@ -181,7 +181,7 @@ public class Aapt2TaskFromZeroAicy {
 
 				if (j62.DW() != 0) {
 					String error = aaptServiceArgs.getAapt2Error(j62);
-					aaptServiceArgs.aaptLog.println("aapt2 错误: -> " + error);
+					aaptServiceArgs.aaptLog.println("aapt2 error: -> " + error);
 
 					return new AaptService$ErrorResult(error);
 				}
@@ -203,7 +203,7 @@ public class Aapt2TaskFromZeroAicy {
 		Symbols mainSymbols = symbolParser.parse(aaptServiceArgs.buildBin + "/intermediates/R.txt");
 		String mainPackageName = aaptServiceArgs.mainPackageName;
 		if (mainPackageName == null) {
-			return new AaptService$ErrorResult(String.format("找不到主项目包名, 请设置主项目包名，重新生成"));
+			return new AaptService$ErrorResult(String.format("Main project package name not found, please set it and regenerate"));
 		}
 		//主项目R.java相对gen路径
 		String mainRJavaChildPath = mainPackageName.replace('.', '/') + "/R.java";
@@ -228,7 +228,7 @@ public class Aapt2TaskFromZeroAicy {
 		}
 		if (packageNameLine == null) {
 			// 没有找到包名所在行
-			return new AaptService$ErrorResult(String.format("在主项目R.java[%s]找不到包名, 请删除，重新生成", mainRJavaFile.getAbsolutePath()));
+			return new AaptService$ErrorResult(String.format("Package name not found in main project R.java [%s], please delete it and regenerate", mainRJavaFile.getAbsolutePath()));
 		}
 		//消除 final
 		for (int i = 0; i < rJavaLinelist.size(); i++) {
@@ -248,7 +248,7 @@ public class Aapt2TaskFromZeroAicy {
 			//子项目包名
 			String subPackageName = genPackageNameMap.get(subGenDirPath);
 			if (subPackageName == null) {
-				aaptServiceArgs.aaptLog.println(String.format("gen路径%s查询不到包名", subGenDirPath));
+				aaptServiceArgs.aaptLog.println(String.format("No package name found for gen path %s", subGenDirPath));
 			}
 			if(subPackageName == null || subPackageName.length() == 0){
 				// 对JavaGradle项目的兼容
@@ -408,7 +408,7 @@ public class Aapt2TaskFromZeroAicy {
 		aaptServiceArgs.flatZipFileSet.addAll(flatZipFileList);
 
 		if (skipLink) {
-			aaptLog.println("跳过link");
+			aaptLog.println("Skipping link");
 			return null;
 		}
 
@@ -476,11 +476,11 @@ public class Aapt2TaskFromZeroAicy {
 			|| FileUtil.findFile(flatDirFile, null).isEmpty()) {
 			//全量编译
 			aaptError = fullCompile(aaptServiceArgs, resDir, flatDir, flatDirFile);
-			compileType = "全量编译: ";
+			compileType = "Full compile: ";
 		} else {
 			//增量编译
 			aaptError = incrementalCompile(aaptServiceArgs, resDir, flatDir);
-			compileType = "增量编译: "; // String.format("增量编译: %s " ,resDir);
+			compileType = "Incremental compile: "; // String.format("Incremental compile: %s " ,resDir);
 		}
 		currentTimeMillis = System.currentTimeMillis() - currentTimeMillis;
 		if (currentTimeMillis > 30) {
@@ -676,7 +676,7 @@ public class Aapt2TaskFromZeroAicy {
 
 		if (j62.DW() != 0) {
 			String s = aaptServiceArgs.getAapt2Error(j62);
-			aaptServiceArgs.aaptLog.println("aapt2 错误: -> " + s);
+			aaptServiceArgs.aaptLog.println("aapt2 error: -> " + s);
 			if (s != null) {
 				// 出现错误 删除输出文件
 				new File(outputPath).delete();
@@ -712,9 +712,9 @@ public class Aapt2TaskFromZeroAicy {
 		if (manifestXml != null && FileSystem.exists(manifestXml)) {
 			return manifestXml;
 		}
-		aaptServiceArgs.aaptLog.println("没有AndroidManifest文件玩尼玛🐶\n");
+		aaptServiceArgs.aaptLog.println("AndroidManifest file not found\n");
 		//没辙了
-		throw new RuntimeException("没有AndroidManifest文件玩尼玛🐶\n" + "Fuck you! Not found AndroidManifest file🐶!!!");
+		throw new RuntimeException("AndroidManifest file not found\n" + "Fuck you! Not found AndroidManifest file🐶!!!");
 
 	}
 
@@ -745,7 +745,7 @@ public class Aapt2TaskFromZeroAicy {
 		}
 		catch (Throwable e) {
 			String stackTraceString = Log.getStackTraceString(e);
-			String errorInfo = "命令: " + aaptServiceArgs.getAapt2Path();
+			String errorInfo = "Command: " + aaptServiceArgs.getAapt2Path();
 			aaptServiceArgs.aaptLog.println(errorInfo);
 			return new AaptService$ErrorResult(errorInfo + "\n" + stackTraceString);
 		}

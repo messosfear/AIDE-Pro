@@ -152,14 +152,14 @@ public class IOUtils {
 		try {
 			writeLines(lines, new FileOutputStream(outputPath), true);
 		} catch (FileNotFoundException e) {
-			Log.w(TAG, String.format("outputPath: %s 没有发现", outputPath));
+			Log.w(TAG, String.format("outputPath: %s not found", outputPath));
 		}
 	}
 	public static void writeLines(Collection<String> lines, File outputFile) {
 		try {
 			writeLines(lines, new FileOutputStream(outputFile), true);
 		} catch (FileNotFoundException e) {
-			Log.w(TAG, String.format("outputFile: %s 没有发现", outputFile.getAbsolutePath()));
+			Log.w(TAG, String.format("outputFile: %s not found", outputFile.getAbsolutePath()));
 		}
 	}
 	public static void writeLines(Collection<String> lines, OutputStream output) {

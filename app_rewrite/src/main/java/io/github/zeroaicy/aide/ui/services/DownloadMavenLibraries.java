@@ -85,7 +85,7 @@ public class DownloadMavenLibraries implements Callable<Void> {
 			DownloadService.downloadFile(this.downloadService, mavenMetadataUrl, mavenMetadataPath, false);
 		}
 		catch (Throwable unused) {
-			AppLog.d(TAG, "Maven仓库%s -> %s\n %s", remoteRepository.repositorieURL, mavenMetadataUrl, Log.getStackTraceString(unused));
+			AppLog.d(TAG, "Maven repository %s -> %s\n %s", remoteRepository.repositorieURL, mavenMetadataUrl, Log.getStackTraceString(unused));
 			return false;
 		}
 		// 检查文件是否存在
@@ -104,7 +104,7 @@ public class DownloadMavenLibraries implements Callable<Void> {
 		if (!dep.version.endsWith("+")
 			&& !MavenMetadataXml.matchVersion(version, dep.version)) {
 			// 不是动态匹配, 必须一致
-			AppLog.d(TAG, "非动态匹配, 必须一致 metadata version: %s -> dep version %s", version, dep.version);
+			AppLog.d(TAG, "Not a dynamic version, must match exactly. metadata version: %s -> dep version %s", version, dep.version);
 			return false;
 		}
 
@@ -194,8 +194,8 @@ public class DownloadMavenLibraries implements Callable<Void> {
 						}
 					}
 					catch (Throwable e) {
-						AppLog.d("仓库" + remoteRepository.repositorieURL + "错误 mavenMetadataUrl: ", e);
-						AppLog.e("Maven Download 仓库 ", remoteRepository.repositorieURL, e);
+						AppLog.d("Repository " + remoteRepository.repositorieURL + " error mavenMetadataUrl: ", e);
+						AppLog.e("Maven download repository ", remoteRepository.repositorieURL, e);
 						continue;
 					}
 				}

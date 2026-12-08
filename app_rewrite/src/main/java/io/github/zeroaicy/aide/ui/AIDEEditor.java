@@ -280,7 +280,7 @@ public class AIDEEditor extends com.aide.ui.AIDEEditor {
 			// 延迟加载内容
 			Vector<TextBuffer> textBuffers = EditorModelKt.getTextBuffers(this);
 			synchronized (textBuffers) {
-				textBuffers.addElement(new TextBuffer("异步加载中....".toCharArray()));
+				textBuffers.addElement(new TextBuffer("Loading....".toCharArray()));
 			}
 
 			// 异步
@@ -326,7 +326,7 @@ public class AIDEEditor extends com.aide.ui.AIDEEditor {
 						lock.wait(10000);
 					}
 				} catch (Throwable e) {
-					AppLog.e(TAG, "等待异步加载初始化错误", e);
+					AppLog.e(TAG, "Error while waiting for async load init", e);
 				}
 			}
 			super.J0(openFile);
@@ -364,7 +364,7 @@ public class AIDEEditor extends com.aide.ui.AIDEEditor {
 					initReader(reader);
 				}
 			} catch (Throwable e) {
-				AppLog.e(TAG, "异步加载初始化", e);
+				AppLog.e(TAG, "Async load init", e);
 			} finally {
 				this.initing.set(false);
 				synchronized (this.lock) {

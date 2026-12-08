@@ -17,7 +17,7 @@ public class JksKeyStore extends KeyStore{
 
 	public static void initBouncyCastleProvider(){
 		if (inited) return;
-		Log.d("JksKeyStore", "替换bouncycastle版本");
+		Log.d("JksKeyStore", "Replacing the bouncycastle version");
 		// 先移除，后添加
 		Security.removeProvider(bouncyCastleProvider.getName());
 		
@@ -48,7 +48,7 @@ public class JksKeyStore extends KeyStore{
 
 		System.out.println(" " + bouncyCastleProvider.getName());
 
-		System.out.println("-------列出加密服务提供者-----");
+		System.out.println("-------Security providers-----");
 		Provider[] providers = Security.getProviders();
 		System.out.println(providers.length);
 
@@ -57,11 +57,11 @@ public class JksKeyStore extends KeyStore{
 			System.out.println(provider.getInfo());
 		}
 		System.out.println("");
-		System.out.println("-------列出系统支持的消息摘要算法：");
+		System.out.println("-------Supported message digest algorithms:");
 		for (String s : Security.getAlgorithms("MessageDigest")){
 			System.out.println(s);
 		}
-		System.out.println("-------列出系统支持的生成公钥和私钥对的算法：");
+		System.out.println("-------Supported key pair generator algorithms:");
 		for (String s : Security.getAlgorithms("KeyPairGenerator")){
 			System.out.println(s);
 		}

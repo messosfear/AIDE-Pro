@@ -57,13 +57,13 @@ public class ClassReader {
 		 * 动态添加
 		 */
 		if (isDynamic) {
-			AppLog.d(TAG, "动态调用");
+			AppLog.d(TAG, "Dynamic invocation");
 			loadDynamicDex();
 		} else if (isDirect) {
-			AppLog.d(TAG, "合并模式, Direct调用");
+			AppLog.d(TAG, "Merged mode, direct invocation");
 		} else {
 			useReaderClassFromZeroAicy = false;
-			AppLog.w(TAG, "错误模式，解析库禁用");
+			AppLog.w(TAG, "Error mode, class reader library disabled");
 
 		}
 
@@ -99,9 +99,9 @@ public class ClassReader {
 						break;
 					}
 					if( hasChanged ){
-						AppLog.d(TAG, "useReaderClassFromZeroAicy改变为: " +  ClassReader.useReaderClassFromZeroAicy);
-						AppLog.d(TAG, "disableDefaultMethod改变为: " +  ClassReader.disableDefaultMethod);
-						AppLog.d(TAG, "disableMethodCode改变为: " +  ClassReader.disableMethodCode);
+						AppLog.d(TAG, "useReaderClassFromZeroAicy changed to: " +  ClassReader.useReaderClassFromZeroAicy);
+						AppLog.d(TAG, "disableDefaultMethod changed to: " +  ClassReader.disableDefaultMethod);
+						AppLog.d(TAG, "disableMethodCode changed to: " +  ClassReader.disableMethodCode);
 					}
 				}
 			};
@@ -128,7 +128,7 @@ public class ClassReader {
 
 		}
 		catch (Throwable e) {
-			AppLog.e(TAG, "开关错误", e);
+			AppLog.e(TAG, "Toggle error", e);
 		}
 	}
 
@@ -181,7 +181,7 @@ public class ClassReader {
 			return;
 		}
 		isPrintlned = true;
-		AppLog.e(TAG, "没有发现ReadClassFile库，请向AIDE+中添加class解析库");
+		AppLog.e(TAG, "ReadClassFile library not found, please add the class reader library to AIDE+");
 	}
 
 	private static Reader dynamic_ReadClassFile(String zipFilePath, String className) {

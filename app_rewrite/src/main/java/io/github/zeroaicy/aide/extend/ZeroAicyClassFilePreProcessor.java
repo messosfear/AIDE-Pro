@@ -48,7 +48,7 @@ public class ZeroAicyClassFilePreProcessor extends ClassFilePreProcessor {
 			if (readClassFile != null) {
 				return readClassFile;
 			}
-			return new StringReader(String.format( "//类解析器错误 -> %s/%s\n", zipFilePath, className));
+			return new StringReader(String.format( "//Class reader error -> %s/%s\n", zipFilePath, className));
 		}
 		return super.readZipEntry(zipFilePath, className, str3);
 	}
@@ -131,7 +131,7 @@ public class ZeroAicyClassFilePreProcessor extends ClassFilePreProcessor {
 			return Arrays.asList(listZipNames.toArray(new String[listZipNames.size()]));
 		}
 		catch (Exception zipException) {
-			AppLog.e("ZeroAicyClassFilePreProcessor", "zip文件错误: " + zipFilePath);
+			AppLog.e("ZeroAicyClassFilePreProcessor", "Zip file error: " + zipFilePath);
 			return Collections.emptyList();
 		}
 		catch (Throwable th) {

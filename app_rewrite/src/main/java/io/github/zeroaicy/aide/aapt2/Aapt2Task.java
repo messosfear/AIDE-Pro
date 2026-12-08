@@ -12,7 +12,7 @@ public class Aapt2Task {
 		try {
 			return proxyAaptZeroAicy(task);
 		} catch (Throwable e) {
-			Log.e(TAG, "proxyAapt出错 --> ", e);
+			Log.e(TAG, "proxyAapt error --> ", e);
 			return new AaptService$ErrorResult(e.getLocalizedMessage());
 		}
 	}
