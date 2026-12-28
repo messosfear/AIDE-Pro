@@ -11,7 +11,6 @@ import com.aide.ui.build.android.AaptService;
 import com.aide.ui.project.AndroidProjectSupport;
 import com.aide.ui.services.ProjectService;
 import com.aide.ui.util.FileSystem;
-import com.probelytics.annotation.MethodMark;
 import io.github.zeroaicy.aide.aapt2.Aapt2Task;
 import io.github.zeroaicy.aide.preference.ZeroAicySetting;
 import io.github.zeroaicy.aide.utils.AndroidManifestParser;
@@ -321,7 +320,6 @@ public class AaptService$Task {
         return task.androidManifestMap;
     }
 
-    @MethodMark(method = 2668790741732965889L)
     private void Hw(File file, String str, List<File> list) {
         try {
             File[] listFiles = file.listFiles();

@@ -25,6 +25,7 @@ android {
 			storeFile file("release.jks")
 		}
 		debug{
+			// Stable debug key used for update-compatible builds. Do not replace it.
 			keyAlias "androiddebug"
 			keyPassword "123789456"
 			storePassword "123789456"

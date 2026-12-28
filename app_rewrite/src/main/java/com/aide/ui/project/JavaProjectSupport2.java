@@ -14,10 +14,6 @@ import com.aide.ui.trainer.Course;
 import com.aide.ui.trainer.Course.File;
 import com.aide.ui.util.ClassPath;
 import com.aide.ui.util.FileSystem;
-import com.probelytics.Probelytics;
-import com.probelytics.annotation.ExceptionEnabled;
-import com.probelytics.annotation.MethodMark;
-import com.probelytics.annotation.ParametersEnabled;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
@@ -27,11 +23,7 @@ import java.util.Map;
 
 class JavaProjectSupport2 implements ProjectSupport {
 
-	@ExceptionEnabled
-	private static boolean exceptionEnabled;
 
-	@ParametersEnabled
-	private static boolean parametersEnabled;
 
 	public JavaProjectSupport2() {
 	}
@@ -81,14 +73,8 @@ class JavaProjectSupport2 implements ProjectSupport {
 	// getJavaProjectOutputFile
 	public static String Sf(String str, boolean z) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(6940714751171552300L, (Object) null, str, new Boolean(z));
-			}
 			return getClassFileCacheFile(str, z) + "/dex/classes.dex.zip";
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 6940714751171552300L, (Object) null, str, new Boolean(z));
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
@@ -110,7 +96,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = -3518927663961977092L)
 	public static String[] cb(String str) {
 		try {
 			ArrayList<String> arrayList = new ArrayList<>();
@@ -127,7 +112,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = -1949508141307515464L)
 	public static String ef(String str, boolean z) {
 		try {
 			return getClassFileCacheFile(str, z) + "/dex";
@@ -222,12 +206,10 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = -6443555734859431011L)
 	public boolean J8() {
 		return false;
 	}
 
-	@MethodMark(method = -440288102385704928L)
 	public void Mr() {
 		try {
 			ServiceContainer.getLicenseService().cn(ServiceContainer.getMainActivity(), 0x7f0d0611, "large_project");
@@ -271,12 +253,8 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = 823499853340058705L)
 	public void addJarLib(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(1981618901340942695L, this, str);
-			}
 			String currentAppHome = ServiceContainer.getProjectService().getCurrentAppHome();
 			List list = singleton.getConfiguration(getClassPathFile(currentAppHome)).Zo;
 			Iterator it = list.iterator();
@@ -292,16 +270,12 @@ class JavaProjectSupport2 implements ProjectSupport {
 			}
 			ClassPath.Hw(getClassPathFile(currentAppHome), list);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1981618901340942695L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 2609982001950720552L)
 	public void buildProject(boolean z) {
 		try {
 			// build
@@ -317,7 +291,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 
 	}
 
-	@MethodMark(method = 889606723063076857L)
 	public boolean containJarLib(String str) {
 		try {
 			if (str.toLowerCase().endsWith(".jar")) {
@@ -375,7 +348,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = -18331867418089656L)
 	public String getProjectPackageName() {
 		return ServiceContainer.getContext().getPackageName();
 	}
@@ -383,9 +355,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 	public TemplateService.TemplateGroup[] getTemplateGroups() {
 		boolean z;
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(1131067569338544863L, this);
-			}
 			if (!ServiceContainer.isAggregateVersion() && !ServiceContainer.appId.equals("com.aide.ui")) {
 				z = false;
 				return new TemplateService.TemplateGroup[]{new TemplateService.TemplateGroup("Java Application",
@@ -400,40 +369,26 @@ class JavaProjectSupport2 implements ProjectSupport {
 							"com.aide.ui", "JAVA", "course_java", z),
 					0x7f07007b, "JavaConsole.zip", new String[]{"Main.java"}, (String) null)};
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1131067569338544863L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 2950406777596539456L)
 	public List<Course.File> getTrainerCourses() {
 		try {
 			File file = new Course.File("course_java", 1, new String[]{"com.aide.ui", "com.aide.trainer.java"});
 			return Collections.<Course.File>singletonList(file);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -1751453124824682264L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -417465410313150680L)
 	public void gn() {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-3585970868152192L, this);
-			}
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -3585970868152192L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
@@ -453,9 +408,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 
 	public boolean isInCurrentProjectDirectory(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-1502946952403260497L, this, str);
-			}
 			Iterator it = ServiceContainer.getProjectService().getLibraryMapping().keySet().iterator();
 			while (it.hasNext()) {
 				if (FileSystem.isPrefix((String) it.next(), str)) {
@@ -493,7 +445,6 @@ class JavaProjectSupport2 implements ProjectSupport {
 		}
 	}
 
-	@MethodMark(method = 7129499176044610200L)
 	public boolean isSupport(String str) {
 		try {
 			if (FileSystem.exists(getClassPathFile(str))) {
@@ -503,21 +454,14 @@ class JavaProjectSupport2 implements ProjectSupport {
 			}
 			return false;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1013175581687134208L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 5050030786987684784L)
 	public boolean isVersionSupport(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-4833072011717200944L, this, str);
-			}
 			if (!ServiceContainer.isAggregateVersion() && !ServiceContainer.appId.equals("com.aide.ui")) {
 				if (!ServiceContainer.appId.equals("com.aide.trainer.java")) {
 					return false;
@@ -525,110 +469,67 @@ class JavaProjectSupport2 implements ProjectSupport {
 			}
 			return true;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -4833072011717200944L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 6506233914607290985L)
 	public void j6() {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(1581057273621888879L, this);
-			}
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1581057273621888879L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -4696716385342169281L)
 	public boolean lg() {
 		try {
-			if (!parametersEnabled) {
-				return true;
-			}
-			Probelytics.printlnParameters(4081838800878329337L, this);
 			return true;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 4081838800878329337L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -1468446800406435000L)
 	public EngineSolution makeEngineSolution() {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-3872239307417140704L, this);
-			}
 			return MakeJavaEngineSolution.DW(ServiceContainer.getProjectService().getCurrentAppHome(),
 					ServiceContainer.getProjectService().getAndroidJarPath(), (String) null);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -3872239307417140704L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -3641730026299000867L)
 	public void nw(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-3427879366614745133L, this, str);
-			}
 			String currentAppHome = ServiceContainer.getProjectService().getCurrentAppHome();
 			List list = singleton.getConfiguration(getClassPathFile(currentAppHome)).Zo;
 			list.add(new ClassPath.Entry("lib", FileSystem.removePrefix(currentAppHome, str), false));
 			ClassPath.Hw(getClassPathFile(currentAppHome), list);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -3427879366614745133L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -359481658356851144L)
 	public int rN(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-100285065325905132L, this, str);
-			}
 			return fe.Hw(str);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -100285065325905132L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -82167400608941088L)
 	public String sh(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-7013994048444584208L, this, str);
-			}
 			String[] sG = getProjectSourceDirs(ServiceContainer.getProjectService().getLibraryMapping());
 			if (!str.startsWith("/")) {
 				str = "/" + str;
@@ -641,121 +542,73 @@ class JavaProjectSupport2 implements ProjectSupport {
 			}
 			return null;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -7013994048444584208L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 642355415680964120L)
 	public String tp(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-1557429322153859008L, this, str);
-			}
 			if (isVersionSupport(str)) {
 				return null;
 			}
 			return "com.aide.ui";
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -1557429322153859008L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 4688557158630911056L)
 	public boolean u7(String str) {
 		try {
-			if (!parametersEnabled) {
-				return false;
-			}
-			Probelytics.printlnParameters(3903443620038632736L, this, str);
 			return false;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 3903443620038632736L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -1781888940704881800L)
 	public String v5(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(-4328879974228677312L, this, str);
-			}
 			String ca = ca(ServiceContainer.getProjectService().getLibraryMapping(), FileSystem.getParent(str));
 			if (ca == null) {
 				return str;
 			}
 			return ca.replace('.', '/') + "/" + FileSystem.getName(str);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -4328879974228677312L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -142575311183543395L)
 	public boolean verifyResourcesDownload() {
 		try {
-			if (!parametersEnabled) {
-				return false;
-			}
-			Probelytics.printlnParameters(-7089856552801447365L, this);
 			return false;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, -7089856552801447365L, this);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = 1003945709493297000L)
 	public boolean vy(String str) {
 		try {
-			if (!parametersEnabled) {
-				return false;
-			}
-			Probelytics.printlnParameters(1738458739672370240L, this, str);
 			return false;
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1738458739672370240L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);
 		}
 	}
 
-	@MethodMark(method = -1775220633938098065L)
 	public int we(String str) {
 		try {
-			if (parametersEnabled) {
-				Probelytics.printlnParameters(1676999377948974401L, this, str);
-			}
 			return fe.FH(str);
 		} catch (Throwable th) {
-			if (exceptionEnabled) {
-				Probelytics.printlnException(th, 1676999377948974401L, this, str);
-			}
 			if (th instanceof Error)
 				throw (Error) th;
 			throw new Error(th);

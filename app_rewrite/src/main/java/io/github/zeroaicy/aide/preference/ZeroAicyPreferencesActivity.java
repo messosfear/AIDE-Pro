@@ -15,7 +15,6 @@ import android.view.View;
 import android.widget.ListView;
 import com.aide.ui.preferences.PreferencesActivity;
 import com.aide.ui.rewrite.R;
-import com.probelytics.Probelytics;
 import java.util.Collections;
 import java.util.List;
 
@@ -204,7 +203,6 @@ public class ZeroAicyPreferencesActivity extends PreferencesActivity implements 
 		Intent intent = new Intent(activity, ZeroAicyPreferencesActivity.class);
 		intent.putExtra("SHOW_PAGE", i);
 		activity.startActivity(intent);
-		Probelytics.BT(activity, intent);
     }
 }
 

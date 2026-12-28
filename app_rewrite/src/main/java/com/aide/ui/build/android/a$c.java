@@ -5,32 +5,22 @@ package com.aide.ui.build.android;
 
 import abcd.hy;
 import com.aide.engine.SyntaxError;
-import com.probelytics.annotation.ExceptionEnabled;
-import com.probelytics.annotation.FieldMark;
-import com.probelytics.annotation.MethodMark;
-import com.probelytics.annotation.ParametersEnabled;
-import com.probelytics.annotation.TypeMark;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.FutureTask;
 
-@TypeMark(clazz = -645956312330239873L, container = -645956312330239873L, user = true)
 class a$c extends FutureTask<Map<String, List<SyntaxError>>> {
 
-    @ExceptionEnabled
     private static boolean jw;
 
-    @ParametersEnabled
     private static boolean mb;
 
-    @FieldMark(field = 2046316356870119936L)
     @hy
     final a WB;
 
 
     /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
-    @MethodMark(method = -7470700694817727821L)
     public a$c(a aVar, a$a aVar2) {
         super(aVar2);
         try {
@@ -42,7 +32,6 @@ class a$c extends FutureTask<Map<String, List<SyntaxError>>> {
     }
 
     @Override
-    @MethodMark(method = 1931302453843594495L)
     protected void done() {
         try {
             if (isCancelled()) {

@@ -189,6 +189,8 @@ android {
 
     signingConfigs {
         debug {
+            // Stable debug key used for every CI APK. Do not replace this certificate:
+            // Android only accepts updates signed by the same key as the installed build.
             keyAlias 'androiddebug'
             keyPassword '123789456'
             storePassword '123789456'

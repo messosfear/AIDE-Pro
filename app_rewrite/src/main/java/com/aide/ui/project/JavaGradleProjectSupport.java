@@ -1272,23 +1272,6 @@ public class JavaGradleProjectSupport implements ProjectSupport {
 				libgdxGradleApp};
 	}
 
-	/*
-	
-	 @Override
-	 public List<Course.File> getTrainerCourses() {
-	 try {
-	 if (parametersEnabled) {
-	 Probelytics.printlnParameters(-1751453124824682264L, this);
-	 }
-	 return Arrays.asList(new Course.File("course_java", 1, new String[]{"com.aide.ui", "com.aide.trainer.java"}));
-	 } catch (Throwable th) {
-	 if (exceptionEnabled) {
-	 Probelytics.printlnException(th, -1751453124824682264L, this);
-	 }
-	 throw th;
-	 }
-	 }
-	 */
 
 	/**
 	 * 教程

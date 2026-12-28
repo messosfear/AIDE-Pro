@@ -12,8 +12,6 @@ import com.aide.ui.project.AndroidProjectSupport;
 import com.aide.ui.services.AssetInstallationService;
 import com.aide.ui.services.ProjectService;
 import com.aide.ui.util.FileSystem;
-import com.probelytics.annotation.FieldMark;
-import com.probelytics.annotation.MethodMark;
 import io.github.zeroaicy.aide.extend.ZeroAicyExtensionInterface;
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -29,29 +27,22 @@ import io.github.zeroaicy.aide.preference.ZeroAicySetting;
  @Keep
 public class a {
 
-    @FieldMark(field = 239202569234476859L)
     private static boolean Hw;
 
-    @FieldMark(field = -1439319343464242515L)
     private a$c lastTask;
 
-    @FieldMark(field = 2429444071915123500L)
     private f FH;
 
-    @FieldMark(field = 2646723890928786381L)
     private final ExecutorService executorService;
 
-    @MethodMark(method = 2143289394818954145L)
     public a() {
         this.executorService = ZeroAicyExtensionInterface.getProjectExecutorService();
     }
 
-    @MethodMark(method = -7598314424750600748L)
     static void DW(a aVar, Map<String, List<SyntaxError>> map) {
         aVar.Ws(map);
     }
 
-    @MethodMark(method = -7836100668456117327L)
     private Map<String, List<SyntaxError>> EQ(String str, String str2) {
 		String aaptType = ZeroAicySetting.isEnableAapt2() ? "aapt2" : "aapt";
 		
@@ -105,17 +96,14 @@ public class a {
         }
     }
 
-    @MethodMark(method = 637887118825791720L)
     static void FH(a aVar) {
         aVar.J8();
     }
 
-    @MethodMark(method = 304434648875156499L)
     static void Hw(a aVar, Throwable th) {
         aVar.J0(th);
     }
 
-    @MethodMark(method = -1818287024386762077L)
     private void J0(Throwable th) {
         try {
             AppLog.e(th);
@@ -128,7 +116,6 @@ public class a {
         }
     }
 
-    @MethodMark(method = -2893096954932841107L)
     private void J8() {
         try {
             if (this.FH != null) {
@@ -140,13 +127,11 @@ public class a {
         }
     }
 
-    @MethodMark(method = -1613577850507724712L)
     static boolean VH(boolean z) {
         Hw = z;
         return z;
     }
 
-    @MethodMark(method = 2291577116539024620L)
     private void Ws(Map<String, List<SyntaxError>> map) {
         try {
             if (this.FH != null) {
@@ -158,12 +143,10 @@ public class a {
         }
     }
 
-    @MethodMark(method = 3364127788162686923L)
     static boolean Zo() {
         return Hw;
     }
 
-    @MethodMark(method = 609663216955893907L)
     private SyntaxError gn(String str, int i, String str2) {
         try {
             SyntaxError syntaxError = new SyntaxError();
@@ -179,12 +162,10 @@ public class a {
         }
     }
 
-    @MethodMark(method = 473248448452984248L)
     static void j6(a aVar) {
         aVar.we();
     }
 
-    @MethodMark(method = 4174856810662674400L)
 	// getAIDL路径
     private String tp() {
         try {
@@ -198,7 +179,6 @@ public class a {
         }
     }
 
-    @MethodMark(method = -2638105283236111335L)
     private a$b getTaskInfo(String str, List<String> list, boolean z, String str2) {
         try {
             return new a$b(this, str2, str, ServiceContainer.getAssetInstallationService().getFrameworkAidlPath(), AndroidProjectSupport.hz(ServiceContainer.getProjectService().vy(str), ServiceContainer.getProjectService().getFlavor()), list, z);
@@ -208,12 +188,10 @@ public class a {
         }
     }
 
-    @MethodMark(method = 4158781679847656875L)
     static Map<String, List<SyntaxError>> v5(a aVar, String str, String str2) {
         return aVar.EQ(str, str2);
     }
 
-    @MethodMark(method = -3535590781531786879L)
     private void we() {
         try {
             if (this.FH != null) {

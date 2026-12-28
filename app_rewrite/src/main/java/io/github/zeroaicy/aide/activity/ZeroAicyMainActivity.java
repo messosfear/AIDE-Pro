@@ -40,7 +40,6 @@ import com.aide.ui.util.FileSystem;
 import com.aide.ui.views.SplitView;
 import com.hjq.permissions.OnPermissionCallback;
 import com.hjq.permissions.XXPermissions;
-import com.probelytics.Probelytics;
 import io.github.zeroaicy.aide.extend.ZeroAicyExtensionInterface;
 import io.github.zeroaicy.aide.preference.ZeroAicyPreferencesActivity;
 import io.github.zeroaicy.aide.preference.ZeroAicySetting;
@@ -526,7 +525,6 @@ public class ZeroAicyMainActivity extends MainActivity {
 			try {
 				gn(this, intent);
 				startActivity(intent);
-				Probelytics.BT(this, intent);
 			} catch (ActivityNotFoundException unused) {
 				Context VH = ServiceContainer.getContext();
 				Toast.makeText(VH, "No handler found for type " + mimeTypeFromExtension, 0).show();
@@ -573,7 +571,6 @@ public class ZeroAicyMainActivity extends MainActivity {
 
 	private static void gn(Object obj, Intent intent) {
 		((MainActivity) obj).startActivity(intent);
-		Probelytics.BT(obj, intent);
 	}
 
 	@Override

@@ -16,27 +16,17 @@ import androidx.core.app.NotificationCompat;
 import com.aide.ui.PromoNotificationAlarmReceiver;
 import com.aide.ui.firebase.FireBaseLogEvent;
 import com.google.android.gms.internal.ads.iy;
-import com.probelytics.annotation.ExceptionEnabled;
-import com.probelytics.annotation.MethodMark;
-import com.probelytics.annotation.ParametersEnabled;
-import com.probelytics.annotation.TypeMark;
-import com.probelytics.Probelytics;
 
-@TypeMark(clazz = 1533015674575090552L, container = 1533015674575090552L, user = true)
 public class PromoNotificationAlarmReceiver extends BroadcastReceiver {
 
-    @ExceptionEnabled
     private static boolean DW;
 
-    @ParametersEnabled
     private static boolean j6;
 
-    @MethodMark(method = -1512152669004809752L)
     public PromoNotificationAlarmReceiver() {
         
     }
 
-    @MethodMark(method = -3645032137445328080L)
     public static void DW(Context context) {
         try {
             context = context.getApplicationContext();
@@ -54,7 +44,6 @@ public class PromoNotificationAlarmReceiver extends BroadcastReceiver {
 	// Strongly consider using FLAG_IMMUTABLE, only use FLAG_MUTABLE if some functionality depends on the PendingIntent being mutable, e.g.
 	// if it needs to be used with inline replies or bubbles.
 	//
-    @MethodMark(method = -938132574093077385L)
     public static void FH(Context context, long j, int i, String str, String str2, String str3) {
         Context context2;
         try {
@@ -79,7 +68,6 @@ public class PromoNotificationAlarmReceiver extends BroadcastReceiver {
         }
     }
 
-    @MethodMark(method = 250640105624016960L)
     private void Hw(Context context, int i, String str, String str2, String str3) {
         try {
             FireBaseLogEvent.QX(str3);
@@ -103,11 +91,9 @@ public class PromoNotificationAlarmReceiver extends BroadcastReceiver {
 
     private static void j6(NotificationManager notificationManager, int i, Notification notification) {
         notificationManager.notify(i, notification);
-        Probelytics.gW(notificationManager, i, notification);
     }
 
     @Override
-    @MethodMark(method = -1159758616834058325L)
     public void onReceive(Context context, Intent intent) {
         try {
             Hw(context, intent.getIntExtra("EXTRA_ICON", 0), intent.getStringExtra("EXTRA_MSG"), intent.getStringExtra("EXTRA_TITLE"), intent.getStringExtra("EXTRA_TEXT"));

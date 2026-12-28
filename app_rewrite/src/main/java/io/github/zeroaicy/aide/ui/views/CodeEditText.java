@@ -4,19 +4,16 @@ import android.content.Context;
 import android.util.AttributeSet;
 import com.aide.common.AndroidHelper;
 import com.aide.ui.views.editor.Color;
-import com.probelytics.annotation.MethodMark;
 
 public class CodeEditText extends com.aide.ui.views.CodeEditText {
 	public CodeEditText(Context context) {
 		this(context, null);
 	}
 
-	@MethodMark(method=-16008434376576729L)
 	public CodeEditText(Context context, AttributeSet attributeSet) {
 		this(context, attributeSet, 0);
 	}
 
-	@MethodMark(method=-658231255645821984L)
 	public CodeEditText(Context context, AttributeSet attributeSet, int defStyleAttr) {
 		super(context, attributeSet, defStyleAttr);
 		init();
