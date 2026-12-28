@@ -3,7 +3,6 @@ package io.github.zeroaicy.aide.activity;
 import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.ActivityNotFoundException;
-import android.content.ComponentName;
 import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
@@ -15,7 +14,6 @@ import android.os.Build;
 import android.os.Bundle;
 import android.text.InputType;
 import android.text.SpannableString;
-import android.text.TextUtils;
 import android.text.style.ForegroundColorSpan;
 import android.view.Display;
 import android.view.Gravity;
@@ -27,7 +25,6 @@ import android.view.ViewGroup;
 import android.view.WindowManager;
 import android.webkit.MimeTypeMap;
 import android.widget.EditText;
-import android.widget.PopupMenu;
 import android.widget.Toast;
 import androidx.appcompat.app.ActionBarDrawerToggle;
 import androidx.core.content.FileProvider;
@@ -37,7 +34,6 @@ import com.aide.common.AppLog;
 import com.aide.ui.MainActivity;
 import com.aide.ui.ServiceContainer;
 import com.aide.ui.rewrite.R;
-import com.aide.ui.services.FileBrowserService;
 import com.aide.ui.services.OpenFileService;
 import com.aide.ui.util.FileSpan;
 import com.aide.ui.util.FileSystem;
@@ -53,12 +49,8 @@ import io.github.zeroaicy.aide.ui.views.ZeroAicySplitView;
 import io.github.zeroaicy.util.reflect.ReflectPie;
 import java.io.File;
 import java.lang.ref.WeakReference;
-import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
-import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
-import com.aide.ui.project.internal.GradleTools;
 
 public class ZeroAicyMainActivity extends MainActivity {
 
@@ -589,10 +581,6 @@ public class ZeroAicyMainActivity extends MainActivity {
 		return super.onCreateOptionsMenu(menu);
 	}
 
-	//命令
-	private static final String gradle_cmd_line_extra = "gradle_cmd_line_extra";
-	//工作目录
-	private static final String work_dir_extra = "work_dir_extra";
 
 	private boolean handleOptionsItemSelected(MenuItem menuItem) {
 		int itemId = menuItem.getItemId();
@@ -600,119 +588,9 @@ public class ZeroAicyMainActivity extends MainActivity {
 			startActivity(new Intent(this, ZeroAicyPreferencesActivity.class).putExtra("from_main", true));
 			return true;
 		}
-		if (itemId == R.id.mainMenuRunGradle) {
-
-			return handleRunGradle(menuItem);
-		}
 		return false;
 	}
 
-	private boolean handleRunGradle(MenuItem menuItem) {
-		showGradleBuildDialog(menuItem);
-		return true;
-	}
-
-	private void showGradleBuildDialog(final MenuItem runMenuItem) {
-		String currentAppHome = ZeroAicySetting.getCurrentAppHome();
-		final Map<CharSequence, String> itemNameMap = new LinkedHashMap<>();
-		//只有是gradle项目才添加
-		boolean hasGradlew = hasGradlew(currentAppHome);
-		if (hasGradlew) {
-			itemNameMap.putAll(ZeroAicySetting.getCommands());
-		}
-		boolean isCN = getResources().getConfiguration().getLocales().get(0).equals(Locale.CHINA);
-		itemNameMap.put(isCN ? "Open terminal in project" : "Open terminal in project", "terminal");
-		itemNameMap.put(isCN ? "Open Terminal" : "Open Terminal", "");
-
-		PopupMenu popupMenu = new PopupMenu(this, findViewById(R.id.mainMenuRunGradle));
-		Menu menu = popupMenu.getMenu();
-
-		for (final CharSequence itemName : itemNameMap.keySet()) {
-			menu.add(itemName).setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-				@Override
-				public boolean onMenuItemClick(MenuItem _item) {
-					String cmdline = itemNameMap.get(itemName);
-
-					Intent launchIntentForPackage;
-					// AIDE+Termux是内置Termux
-					if ("io.github.zeroaicy.aide2".equals(getPackageName())) {
-						launchIntentForPackage = new Intent().setComponent(
-								new ComponentName(ZeroAicyMainActivity.this, "com.termux.app.TermuxActivity"));
-					} else {
-						launchIntentForPackage = getPackageManager().getLaunchIntentForPackage("com.aide.termux");
-					}
-
-					if (launchIntentForPackage == null) {
-						com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Run error",
-								"AIDE-Termux is not installed or its main activity was not found");
-						return true;
-					}
-					
-					if( TextUtils.isEmpty( cmdline ) ){
-						// 此时是 打开终端
-						startActivity(launchIntentForPackage);
-						return true;
-					}
-
-					String currentAppHome = ZeroAicySetting.getCurrentAppHome();
-					if (currentAppHome == null) {
-						FileBrowserService fileBrowserService = ServiceContainer.getFileBrowserService();
-						// CurrentDir
-						String currentFilePath = fileBrowserService.j6();
-						if (currentFilePath == null) {
-							return false;
-						}
-						//当前文件夹
-						File currentFile = new File(currentFilePath);
-						//确保打开的是文件夹
-						if (!currentFile.isDirectory()) {
-							//不是文件夹，查看父目录是不是文件夹
-							File currentFileParentFile = currentFile.getParentFile();
-							if (currentFileParentFile.isDirectory()) {
-								currentFile = currentFileParentFile;
-							} else {
-								return true;
-							}
-						}
-						// 设置工作目录
-						launchIntentForPackage.putExtra(work_dir_extra, currentFile.getAbsolutePath());
-					} else {
-						File gradleProjectRootDir = new File(currentAppHome);
-						if( GradleTools.isGradleProject(gradleProjectRootDir.getAbsolutePath())){
-							// gradle项目 需要的是 父目录
-							gradleProjectRootDir = gradleProjectRootDir.getParentFile();
-						}
-						// 设置工作目录
-						launchIntentForPackage.putExtra(work_dir_extra, gradleProjectRootDir.getAbsolutePath());
-
-						if (cmdline.startsWith("gradle") && !hasGradlew(currentAppHome)) {
-							com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Not a Gradle project",
-									"Make sure the project directory contains the Gradle wrapper");
-							return true;
-						}
-						// gradle 命令
-						launchIntentForPackage.putExtra(gradle_cmd_line_extra, cmdline);
-					}
-					startActivity(launchIntentForPackage);
-					return true;
-				}
-			});
-		}
-		popupMenu.show();
-	}
-
-	private boolean hasGradlew(String currentAppHome) {
-		if (TextUtils.isEmpty(currentAppHome)) {
-			return false;
-		}
-		File gradleProjectRootDir = new File(currentAppHome).getParentFile();
-
-		File gradlewFile = new File(gradleProjectRootDir, "gradlew");
-		File gradleWrapperJarFile = new File(gradleProjectRootDir, "gradle/wrapper/gradle-wrapper.jar");
-		File gradleWrapperProperties = new File(gradleProjectRootDir, "gradle/wrapper/gradle-wrapper.properties");
-
-		return gradlewFile.isFile() && gradleWrapperJarFile.isFile() && gradleWrapperProperties.isFile();
-	}
 
 	@Override
 	public boolean onPrepareOptionsMenu(Menu menu) {

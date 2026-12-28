@@ -89,5 +89,4 @@
 - [Gradle Project](https://github.com/neu233/AIDE-Plus) Android Studio version
 - [AndroidIDE](https://github.com/AndroidIDEOfficial/AndroidIDE) Referenced some code
 - [CodeAssist](https://github.com/tyron12233/CodeAssist) Referenced some code
-- [Termux-app](https://github.com/termux/termux-app) Integrated into software
 - [AIDE-Pro](https://github.com/AndroidIDE-CN/) UI reference

@@ -11,13 +11,6 @@
         android:showAsAction="always"
         android:actionViewClass="com.aide.ui.AIDEErrorsView" />
 
-	<!-- 控制台入口 -->
-	<item
-        android:icon="@drawable/ic_menu_play_gradle"
-		android:id="@+id/mainMenuRunGradle"
-        android:title="@string/command_run_from_gradle"
-		android:showAsAction="always"/>
-
     <!-- 编译 -->
     <item
         android:icon="?icon_run"

@@ -6,7 +6,6 @@ import android.util.SparseArray;
 import androidx.annotation.Keep;
 import com.aide.ui.command.KeyStrokeCommand;
 import com.aide.ui.command.MenuItemCommand;
-import io.github.zeroaicy.aide.extend.OpenAideTermux;
 import io.github.zeroaicy.aide.utils.FilesRenameMenu;
 import java.util.ArrayList;
 import java.util.HashSet;
@@ -53,7 +52,7 @@ public class AppCommands {
             j6(v5, J0);
 
 			//会添加所有
-            j6 = new sf[]{OpenAideTermux.getSingleton(), new lb(), new ob(), new kb(),
+            j6 = new sf[]{new lb(), new ob(), new kb(),
 				new mb(), new jb(), new pc(), new cb(), new xa(), new dc(), new vc(), 
 				new uc(), new tc(), new wc(), new ec(), new wb(), new ub(), new hc(), 
 				new i9(), new g9(), new ca(), new bc(), new gb()};

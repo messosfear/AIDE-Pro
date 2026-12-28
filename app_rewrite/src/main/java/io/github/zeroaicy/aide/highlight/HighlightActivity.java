@@ -1,173 +1,320 @@
 package io.github.zeroaicy.aide.highlight;
+
 import android.app.ActionBar;
+import android.app.AlertDialog;
 import android.app.FragmentTransaction;
 import android.content.DialogInterface;
 import android.os.Bundle;
+import android.text.InputType;
 import android.view.Menu;
 import android.view.MenuItem;
+import android.view.SubMenu;
 import android.view.View;
 import android.widget.AdapterView;
+import android.widget.EditText;
 import android.widget.ListView;
 import android.widget.Toast;
 import com.aide.ui.ThemedActionbarActivity;
 import io.github.zeroaicy.aide.preference.ZeroAicySetting;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 
 @SuppressWarnings({"deprecation"})
 public class HighlightActivity extends ThemedActionbarActivity
-		implements
-			AdapterView.OnItemClickListener,
-			ActionBar.TabListener {
+                implements
+                        AdapterView.OnItemClickListener,
+                        ActionBar.TabListener {
 
-	@Override
-	public void onTabReselected(ActionBar.Tab tab, FragmentTransaction ft) {
-		// TODO: Implement this method
-	}
+        private interface NameCallback {
+                void onName(String name);
+        }
 
-	@Override
-	public void onTabSelected(ActionBar.Tab tab, FragmentTransaction ft) {
-		toggleList("p1".equals(tab.getTag()));
-	}
+        @Override
+        public void onTabReselected(ActionBar.Tab tab, FragmentTransaction ft) {
+                // TODO: Implement this method
+        }
 
-	@Override
-	public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction ft) {
-		// TODO: Implement this method
-	}
+        @Override
+        public void onTabSelected(ActionBar.Tab tab, FragmentTransaction ft) {
+                toggleList("p1".equals(tab.getTag()));
+        }
 
-	// private boolean from_main;
+        @Override
+        public void onTabUnselected(ActionBar.Tab tab, FragmentTransaction ft) {
+                // TODO: Implement this method
+        }
 
-	private ListView mListView;
+        private ListView mListView;
 
-	private ArrayList<ColorKind> list;
+        private ArrayList<ColorKind> list;
 
-	private HighlightAdapter adapter;
-	@Override
-	public void onCreate(Bundle savedInstanceState) {
-		super.onCreate(savedInstanceState);
+        private HighlightAdapter adapter;
 
-		// from_main  =  getIntent().getBooleanExtra("from_main", false);
-		mListView = new ListView(this);
+        @Override
+        public void onCreate(Bundle savedInstanceState) {
+                super.onCreate(savedInstanceState);
 
-		mListView.setDivider(null);
-		mListView.setFastScrollEnabled(true);
-		setContentView(mListView);
+                mListView = new ListView(this);
 
-		mListView.setOnItemClickListener(this);
+                mListView.setDivider(null);
+                mListView.setFastScrollEnabled(true);
+                setContentView(mListView);
 
-		toggleList(ZeroAicySetting.isLightTheme());
-		initActionBar();
-	}
+                mListView.setOnItemClickListener(this);
 
-	private void toggleList(boolean isLight) {
-		list = new ArrayList<ColorKind>();
-		list.addAll(Arrays.asList(ColorKind.values()));
+                toggleList(ZeroAicySetting.isLightTheme());
+                initActionBar();
+                updateTitle();
+        }
 
-		if (adapter == null) {
-			adapter = new HighlightAdapter(this, list);
-			adapter.setIsLight(isLight);
-			mListView.setAdapter(adapter);
-		} else {
-			adapter.setIsLight(isLight);
-			adapter.setList(list);
-			adapter.notifyDataSetChanged();
-		}
-	}
+        private void toggleList(boolean isLight) {
+                list = new ArrayList<ColorKind>();
+                list.addAll(Arrays.asList(ColorKind.values()));
 
-	private void initActionBar() {
-		ActionBar actionBar = getActionBar();
-		actionBar.setTitle(getIntent().getCharSequenceExtra("title"));
-		actionBar.setDisplayHomeAsUpEnabled(true);
+                if (adapter == null) {
+                        adapter = new HighlightAdapter(this, list);
+                        adapter.setIsLight(isLight);
+                        mListView.setAdapter(adapter);
+                } else {
+                        adapter.setIsLight(isLight);
+                        adapter.setList(list);
+                        adapter.notifyDataSetChanged();
+                }
+        }
 
-		actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
+        private void initActionBar() {
+                ActionBar actionBar = getActionBar();
+                actionBar.setDisplayHomeAsUpEnabled(true);
 
-		actionBar.addTab(actionBar.newTab().setText("Light theme highlighting").setTag("p1").setTabListener(this));
+                actionBar.setNavigationMode(ActionBar.NAVIGATION_MODE_TABS);
 
-		actionBar.addTab(actionBar.newTab().setText("Dark theme highlighting").setTag("p2").setTabListener(this));
+                actionBar.addTab(actionBar.newTab().setText("Light theme highlighting").setTag("p1").setTabListener(this));
 
-		if (!ZeroAicySetting.isLightTheme()) {
-			actionBar.getTabAt(1).select();
-		} else {
-			actionBar.getTabAt(0).select();
-		}
-	}
+                actionBar.addTab(actionBar.newTab().setText("Dark theme highlighting").setTag("p2").setTabListener(this));
 
-	@Override
-	public void onItemClick(AdapterView<?> parent, View view, int position, long itemId) {
-		final ColorKind colorKind = adapter.getItem(position);
+                if (!ZeroAicySetting.isLightTheme()) {
+                        actionBar.getTabAt(1).select();
+                } else {
+                        actionBar.getTabAt(0).select();
+                }
+        }
 
-		// 编辑后回调 返回结果 颜色值 以及可能的 字体值
-		final ColorKindEditDialog colorKindEditDialog = new ColorKindEditDialog(this,
-				colorKind.getColor(this, adapter.isLight()));
+        private void updateTitle() {
+                ActionBar actionBar = getActionBar();
+                if (actionBar == null) {
+                        return;
+                }
+                actionBar.setTitle(getIntent().getCharSequenceExtra("title"));
+                ColorScheme scheme = CodeTheme.getActiveScheme();
+                actionBar.setSubtitle("Color scheme: "
+                                + (scheme == null ? ColorScheme.DEFAULT_NAME : scheme.getName()));
+        }
 
-		colorKindEditDialog.setHexValueEnabled(true);
-		colorKindEditDialog.setAlphaSliderVisible(true);
+        @Override
+        public void onItemClick(AdapterView<?> parent, View view, int position, long itemId) {
+                final ColorKind colorKind = adapter.getItem(position);
 
-		if (colorKind.hasTypefaceStyle()) {
-			colorKindEditDialog.setTypefaceStyleEditEnabled(true);
-			colorKindEditDialog.setTypefaceStyleValue(colorKind.getTypefaceStyle());
+                // 编辑后回调 返回结果 颜色值 以及可能的 字体值
+                final ColorKindEditDialog colorKindEditDialog = new ColorKindEditDialog(this,
+                                colorKind.getColor(this, adapter.isLight()));
 
-		}
+                colorKindEditDialog.setHexValueEnabled(true);
+                colorKindEditDialog.setAlphaSliderVisible(true);
 
-		colorKindEditDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(android.R.string.ok),
-				new DialogInterface.OnClickListener() {
-					@Override
-					public void onClick(DialogInterface dialog, int which) {
-						// 保存更改
-						saveColorKind(colorKindEditDialog, colorKind);
-					}
-				});
-		colorKindEditDialog.show();
-	}
+                if (colorKind.hasTypefaceStyle()) {
+                        colorKindEditDialog.setTypefaceStyleEditEnabled(true);
+                        colorKindEditDialog.setTypefaceStyleValue(colorKind.getTypefaceStyle());
 
-	private void saveColorKind(ColorKindEditDialog colorKindEditDialog, ColorKind colorKind) {
-		int color = colorKindEditDialog.getColor();
-		boolean isLight = this.adapter.isLight();
-		colorKind.setCustomColor(color, isLight);
-		colorKind.setTypefaceStyle(colorKindEditDialog.getTypefaceStyleValue());
+                }
 
-		this.adapter.notifyDataSetInvalidated();
-		// 保存ColorKind
-		CodeTheme.save(HighlightActivity.this, colorKind);
-	}
+                colorKindEditDialog.setButton(DialogInterface.BUTTON_POSITIVE, getString(android.R.string.ok),
+                                new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+                                                // 保存更改
+                                                saveColorKind(colorKindEditDialog, colorKind);
+                                        }
+                                });
+                colorKindEditDialog.show();
+        }
 
-	@Override
-	public boolean onCreateOptionsMenu(Menu menu) {
-		//SubMenu sm = menu.addSubMenu("还原": "Restore");
-		Menu sm = menu;
-		sm.add("Reset light theme").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+        private void saveColorKind(ColorKindEditDialog colorKindEditDialog, ColorKind colorKind) {
+                int color = colorKindEditDialog.getColor();
+                boolean isLight = this.adapter.isLight();
+                colorKind.setCustomColor(color, isLight);
+                colorKind.setTypefaceStyle(colorKindEditDialog.getTypefaceStyleValue());
 
-			@Override
-			public boolean onMenuItemClick(MenuItem menuItem) {
-				CodeTheme.restore(true);
-				showToast("Light theme reset (font styles were not reset)");
+                this.adapter.notifyDataSetInvalidated();
+                // 保存到当前配色方案
+                ColorScheme scheme = CodeTheme.getActiveScheme();
+                boolean createsScheme = scheme == null || scheme.isDefault();
+                CodeTheme.save(HighlightActivity.this, colorKind, isLight);
+                if (createsScheme) {
+                        showToast("Created custom color scheme: " + CodeTheme.getActiveScheme().getName());
+                }
+                onSchemeChanged();
+        }
 
-				onTabSelected(getActionBar().getSelectedTab(), null);
-				HighlightActivity.this.adapter.notifyDataSetInvalidated();
+        @Override
+        public boolean onCreateOptionsMenu(Menu menu) {
+                SubMenu schemeMenu = menu.addSubMenu("Color schemes");
 
-				return false;
-			}
-		});
+                ColorScheme activeScheme = CodeTheme.getActiveScheme();
+                for (final ColorScheme scheme : CodeTheme.getSchemes()) {
+                        MenuItem item = schemeMenu.add(scheme.getName());
+                        item.setCheckable(true);
+                        item.setChecked(activeScheme != null && activeScheme.getId().equals(scheme.getId()));
+                        item.setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                                @Override
+                                public boolean onMenuItemClick(MenuItem menuItem) {
+                                        switchScheme(scheme.getId());
+                                        return true;
+                                }
+                        });
+                }
 
-		sm.add("Reset dark theme").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
-			@Override
-			public boolean onMenuItemClick(MenuItem menuItem) {
-				CodeTheme.restore(false);
+                schemeMenu.add("New color scheme...").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem menuItem) {
+                                showNewSchemeDialog();
+                                return true;
+                        }
+                });
+                schemeMenu.add("Rename color scheme...").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem menuItem) {
+                                showRenameSchemeDialog();
+                                return true;
+                        }
+                });
+                schemeMenu.add("Delete color scheme").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem menuItem) {
+                                deleteActiveScheme();
+                                return true;
+                        }
+                });
 
-				onTabSelected(getActionBar().getSelectedTab(), null);
+                menu.add("Reset light colors").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem menuItem) {
+                                CodeTheme.restore(true);
+                                showToast("Light colors reset (font styles were not reset)");
+                                onTabSelected(getActionBar().getSelectedTab(), null);
+                                onSchemeChanged();
+                                return false;
+                        }
+                });
 
-				showToast("Dark theme reset (font styles were not reset)");
+                menu.add("Reset dark colors").setOnMenuItemClickListener(new MenuItem.OnMenuItemClickListener() {
+                        @Override
+                        public boolean onMenuItemClick(MenuItem menuItem) {
+                                CodeTheme.restore(false);
+                                showToast("Dark colors reset (font styles were not reset)");
+                                onTabSelected(getActionBar().getSelectedTab(), null);
+                                onSchemeChanged();
+                                return false;
+                        }
+                });
+                return super.onCreateOptionsMenu(menu);
+        }
 
-				HighlightActivity.this.adapter.notifyDataSetInvalidated();
+        private void switchScheme(String id) {
+                if (!CodeTheme.setActiveScheme(id)) {
+                        return;
+                }
+                onSchemeChanged();
+                showToast("Color scheme: " + CodeTheme.getActiveScheme().getName());
+        }
 
-				return false;
-			}
-		});
-		return super.onCreateOptionsMenu(menu);
-	}
-	public void showToast(String msg) {
-		Toast.makeText(HighlightActivity.this, msg, Toast.LENGTH_SHORT).show();
-	}
+        private void showNewSchemeDialog() {
+                showNameDialog("New color scheme", null, new NameCallback() {
+                        @Override
+                        public void onName(String name) {
+                                CodeTheme.createScheme(name);
+                                onSchemeChanged();
+                                showToast("Created color scheme: " + name);
+                        }
+                });
+        }
+
+        private void showRenameSchemeDialog() {
+                ColorScheme scheme = CodeTheme.getActiveScheme();
+                if (scheme == null || scheme.isDefault()) {
+                        showToast("The default color scheme cannot be renamed");
+                        return;
+                }
+                showNameDialog("Rename color scheme", scheme.getName(), new NameCallback() {
+                        @Override
+                        public void onName(String name) {
+                                CodeTheme.renameActiveScheme(name);
+                                onSchemeChanged();
+                        }
+                });
+        }
+
+        private void deleteActiveScheme() {
+                ColorScheme scheme = CodeTheme.getActiveScheme();
+                if (scheme == null || scheme.isDefault()) {
+                        showToast("The default color scheme cannot be deleted");
+                        return;
+                }
+                final String name = scheme.getName();
+                new AlertDialog.Builder(this)
+                                .setTitle("Delete color scheme")
+                                .setMessage("Delete \"" + name + "\"?")
+                                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+                                                CodeTheme.deleteActiveScheme();
+                                                onSchemeChanged();
+                                                showToast("Deleted color scheme: " + name);
+                                        }
+                                })
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
+        }
+
+        private void showNameDialog(String title, String initialName, final NameCallback callback) {
+                final EditText input = new EditText(this);
+                input.setSingleLine(true);
+                input.setInputType(InputType.TYPE_CLASS_TEXT);
+                if (initialName != null) {
+                        input.setText(initialName);
+                        input.setSelection(initialName.length());
+                }
+
+                new AlertDialog.Builder(this)
+                                .setTitle(title)
+                                .setView(input)
+                                .setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
+                                        @Override
+                                        public void onClick(DialogInterface dialog, int which) {
+                                                String name = input.getText().toString().trim();
+                                                if (name.length() == 0) {
+                                                        showToast("Enter a name");
+                                                        return;
+                                                }
+                                                callback.onName(name);
+                                        }
+                                })
+                                .setNegativeButton(android.R.string.cancel, null)
+                                .show();
+        }
+
+        private void onSchemeChanged() {
+                updateTitle();
+                invalidateOptionsMenu();
+                if (adapter != null) {
+                        adapter.notifyDataSetInvalidated();
+                }
+        }
+
+        public void showToast(String msg) {
+                Toast.makeText(HighlightActivity.this, msg, Toast.LENGTH_SHORT).show();
+        }
+
 
 	/* @Override
 	 public boolean onCreateOptionsMenu2(Menu menu) {

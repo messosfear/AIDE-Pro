@@ -12,12 +12,10 @@ import com.aide.codemodel.language.java.JavaFormatOption;
 import com.aide.ui.rewrite.R;
 import io.github.zeroaicy.aide.utils.Utils;
 import java.io.File;
-import java.util.LinkedHashMap;
 import java.util.Map;
 import com.aide.common.AppLog;
 import io.github.zeroaicy.aide.services.D8TaskWrapper;
 import java.util.Collections;
-import java.util.HashMap;
 import java.util.List;
 import io.github.zeroaicy.aide.ui.services.ThreadPoolService;
 import io.github.zeroaicy.util.ContextUtil;
@@ -28,7 +26,6 @@ public class ZeroAicySetting implements SharedPreferences.OnSharedPreferenceChan
 
 	private static SharedPreferences defaultSp;
 	public static SharedPreferences projectServiceSharedPreferences;
-	private static final Map<String, String> gradleCmdLineMap = new LinkedHashMap<String, String>();
 
 	public static SharedPreferences getDefaultSp() {
 		return defaultSp;
@@ -417,14 +414,6 @@ public class ZeroAicySetting implements SharedPreferences.OnSharedPreferenceChan
 		return getDefaultSpBoolean("test_zero_aicy_enable_build_aab_apks", false);
 	}
 
-	public static Map<String, String> getCommands() {
-		if (gradleCmdLineMap.isEmpty()) {
-			gradleCmdLineMap.put("clean", "gradle clean");
-			gradleCmdLineMap.put("assembleDebug", "gradle assembleDebug");
-			gradleCmdLineMap.put("assembleRelease", "gradle assembleRelease");
-		}
-		return gradleCmdLineMap;
-	}
 
 	/**
 	 * 没有界面的开关

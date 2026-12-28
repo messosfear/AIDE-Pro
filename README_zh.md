@@ -87,6 +87,5 @@
 - [Gradle项目](https://github.com/neu233/AIDE-Plus) AS版本
 - [AndroidIDE](https://github.com/AndroidIDEOfficial/AndroidIDE) 借鉴了部分代码
 - [CodeAssist](https://github.com/tyron12233/CodeAssist) 借鉴了部分代码
-- [Termux-app](https://github.com/termux/termux-app) 集成到软件内部
 - [AIDE-Pro](https://github.com/AndroidIDE-CN/) 借鉴UI
 

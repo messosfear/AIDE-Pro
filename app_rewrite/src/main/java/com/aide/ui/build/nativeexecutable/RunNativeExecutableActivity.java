@@ -19,7 +19,7 @@ import java.util.List;
 
 public class RunNativeExecutableActivity extends OutputConsoleActivity {
 
-	static ShellEnvironment termuxShellEnvironment = ShellEnvironmentUtils.getShellEnvironment();
+	static ShellEnvironment shellEnvironment = ShellEnvironmentUtils.getShellEnvironment();
 	
 	private vf w9;
 	
@@ -50,11 +50,11 @@ public class RunNativeExecutableActivity extends OutputConsoleActivity {
 		
 		String extarExecutable  = getIntent().getExtras().getString("EXTRA_EXECUTABLE");
 		
-		List<String> arguments = termuxShellEnvironment.setupShellCommandArguments(Arrays.asList(extarExecutable));
+		List<String> arguments = shellEnvironment.setupShellCommandArguments(Arrays.asList(extarExecutable));
 		String[] extarExecutables = new String[arguments.size()];
 		arguments.toArray(extarExecutables);
 		
-		vf vfVar = new vf(extarExecutables, termuxShellEnvironment.getEnvironment(false), "", false);
+		vf vfVar = new vf(extarExecutables, shellEnvironment.getEnvironment(false), "", false);
 		
 		this.w9 = vfVar;
 		

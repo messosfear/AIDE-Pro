@@ -490,9 +490,9 @@ public class NdkBuildService {
 					}
 				}
 
-				Map<String, String> termuxEnvironment = shellEnvironment.getEnvironment(false, env);
+				Map<String, String> shellEnv = shellEnvironment.getEnvironment(false, env);
 
-				env = termuxEnvironment.isEmpty() ? env : termuxEnvironment;
+				env = shellEnv.isEmpty() ? env : shellEnv;
 
 				Hw(ndkBuildArgs, module);
 
@@ -924,10 +924,10 @@ public class NdkBuildService {
 				};
 			}
 
-			Map<String, String> termuxEnvironment = shellEnvironment.getEnvironment(false);
+			Map<String, String> shellEnv = shellEnvironment.getEnvironment(false);
 
 			//进程信息
-			Map<String, String> env = termuxEnvironment.isEmpty() ? System.getenv() : termuxEnvironment;
+			Map<String, String> env = shellEnv.isEmpty() ? System.getenv() : shellEnv;
 
 			List<String> cmakeCommandList = shellEnvironment
 				.setupShellCommandArguments(cmakeBuild.getCmakeCommandList());

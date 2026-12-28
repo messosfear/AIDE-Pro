@@ -72,9 +72,10 @@
         android:title="@string/preference_head_title_editor"
         android:summary="@string/preference_head_summary_editor">
 		<PreferenceCategory
-			android:title="Syntax highlighting">
+			android:title="Themes">
 			<Preference
-				android:title="Syntax highlighting colors"
+				android:title="Color schemes"
+                                android:summary="Create, edit, and switch custom editor color schemes"
 				android:key="zero_aicy_preference_highlight" />
 		</PreferenceCategory>
 		<SwitchPreference

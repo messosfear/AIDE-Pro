@@ -68,7 +68,7 @@ public class AaptService {
 					continue;
 				}
 				// 开始解析
-				// /storage/emulated/0/AppProjects1/.ZeroAicy/git/Termux内置版/main/src/main/res/layout/main.xml:6: error: resource string/hello_world2 (aka io.github.zeroaicy.termux:string/hello_world2) not found.\nerror: failed linking file resources.";
+				// /storage/emulated/0/AppProjects/demo/src/main/res/layout/main.xml:6: error: resource string/hello_world2 (aka com.example.demo:string/hello_world2) not found.\nerror: failed linking file resources.";
 				// 文件路径 : 行数 :空格[error:]空格[错误内容]
 				// [error: ] 错误内容
 				int errorFilePathEnd = errorContent.indexOf(':');
