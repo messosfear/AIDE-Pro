@@ -50,7 +50,7 @@ public class ZeroAicyAIDEApplication extends AIDEApplication {
 		boolean isCrashProcess = crashProcessName.equals(curProcessName)                            
 			|| curProcessName.endsWith(":crash");
 		// Crash进程不做任何初始化
-		AppLog.d(TAG, "crash进程: %s", curProcessName);
+		AppLog.d(TAG, "crash process: %s", curProcessName);
 		return isCrashProcess;
 	}
 
@@ -65,7 +65,7 @@ public class ZeroAicyAIDEApplication extends AIDEApplication {
 		
 		ContextUtil.setApplicationContext(this);
 		// 查看 是否解除反射限制
-		AppLog.d(TAG, "解除反射限制: " + reflectAll);
+		AppLog.d(TAG, "Hidden API bypass: " + reflectAll);
 
 		// 更改日志路径
 		DebugUtil.debug(this, false);
@@ -116,7 +116,7 @@ public class ZeroAicyAIDEApplication extends AIDEApplication {
 		}
 
 		// Return if this application is not in debug mode 
-		AppLog.d(TAG, "Application初始化耗时: " + (System.currentTimeMillis() - now) + "ms");
+		AppLog.d(TAG, "Application init time: " + (System.currentTimeMillis() - now) + "ms");
 	}
 
 	private void attachLogcat() {
@@ -175,7 +175,7 @@ public class ZeroAicyAIDEApplication extends AIDEApplication {
 		int appFlags = appInfo.flags; 
 
 		if (false && ContextUtil.isMainProcess() && (appFlags & ApplicationInfo.FLAG_DEBUGGABLE) != 0) {     
-			Log.d(TAG, "启用严苛模式: ");
+			Log.d(TAG, "StrictMode enabled: ");
 			// 监测当前线程（UI线程）上的网络、磁盘读写等耗时操作
 			StrictMode.setThreadPolicy(
 				new StrictMode.ThreadPolicy.Builder()
@@ -219,7 +219,7 @@ public class ZeroAicyAIDEApplication extends AIDEApplication {
 			String logCatPath = FileUtil.LogCatPath + "_test.txt";
 
 			if (logHold == null) {
-				AppLog.d(TAG, "LogHold 为 null");
+				AppLog.d(TAG, "LogHold is null");
 				logHold = new Log.AsyncOutputStreamHold(logCatPath);
 				ReflectPie.onClass(Log.class).set("mLogHold", logHold);
 			}

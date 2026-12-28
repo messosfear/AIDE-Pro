@@ -19,7 +19,7 @@ public class GenerateViewBindingTask{
 			viewbindingClassLoader = new DexClassLoader(viewbindingZipPath, null, null, Application.class.getClassLoader());
 		}
 		if( viewbindingClassLoader == null  ){
-			throw new NullPointerException("viewbindingClassLoader为null");
+			throw new NullPointerException("viewbindingClassLoader is null");
 		}
 		
 		ReflectPie.onClass("ZY.ViewBinding.Utils", viewbindingClassLoader).call("BindingTask", new Object[]{mainProjectResPath, mainProjectGenDir, mainProjectPackageName, isAndroidx});

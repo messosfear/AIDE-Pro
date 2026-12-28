@@ -267,7 +267,7 @@ public class ErrorBrowser extends LinearLayout implements a {
 			// 
 			copyText(errorEntry.describe);
 			Context context = errorBrowser.getContext();
-			Toast.makeText(context, "信息已复制到剪切板", Toast.LENGTH_SHORT).show();
+			Toast.makeText(context, "Message copied to clipboard", Toast.LENGTH_SHORT).show();
 			if (errorEntry.isFile || errorEntry.isFolder) {
 				return true;
 			}

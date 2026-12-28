@@ -36,13 +36,13 @@ public class ShizukuUtil implements Shizuku.OnBinderReceivedListener, Shizuku.On
 
 	public static String instalApk(String appPath) {
 		if (!checkPermission()) {
-			return "没有Shizuku权限";
+			return "No Shizuku permission";
 		}
 		File file = new File(appPath);
 		if (file.exists()) {
 			return ShizukuUtil.shizukuListener.doInstallApk(file);
 		}
-		return "安装包不存在";
+		return "APK file does not exist";
 	}
 
 
@@ -61,21 +61,21 @@ public class ShizukuUtil implements Shizuku.OnBinderReceivedListener, Shizuku.On
 		}
 		this.onBinderReceived = true;
 		//Shizuku建立连接后，立即开始检查权限并申请
-		AppLog.d(TAG, "onBinderReceived[已建立连接]");
+		AppLog.d(TAG, "onBinderReceived [connected]");
 	}
 
 	@Override
 	public void onBinderDead() {
 		this.onBinderReceived = false;
 		//Shizuku 服务死了
-		AppLog.d(TAG, "onBinderDead[Shizuku 服务死了]");
+		AppLog.d(TAG, "onBinderDead [Shizuku service died]");
 	}
 
 	@Override
 	public void onRequestPermissionResult(int requestCode, int grantResult) {
 		if (!this.onBinderReceived 
 			&& grantResult == PackageManager.PERMISSION_GRANTED) {
-			Toast.makeText(context, context.getResources().getString(R.string.app_name) + "Shizuku授权成功", 0).show();
+			Toast.makeText(context, context.getResources().getString(R.string.app_name) + ": Shizuku permission granted", 0).show();
 		}
 	}
 
@@ -87,7 +87,7 @@ public class ShizukuUtil implements Shizuku.OnBinderReceivedListener, Shizuku.On
 		if( !ContextUtil.isMainProcess()){
 			return;
 		}
-		AppLog.d(TAG, "Shizuku初始化");
+		AppLog.d(TAG, "Shizuku init");
 		if (ShizukuUtil.shizukuListener != null) {
 			//ShizukuUtil.shizukuListener.removeBinderListener();
 			//ShizukuUtil.shizukuListener.addBinderListener();

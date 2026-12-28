@@ -107,9 +107,9 @@ public class CmakeBuild {
 
 			File androidSdkFile = new File(ANDROID_SDK_PATH);
 			if (!androidSdkFile.exists()) {
-				cmakeBuild.addErrorInfo("ANDROID_SDK目录不存在 -> " + ANDROID_SDK_PATH);
-				cmakeBuild.addErrorInfo("Ndk父目录ANDROID_SDK不存在");
-				cmakeBuild.addErrorInfo("🤔 -> 使用 https://github.com/ZeroAicy/AIDE-Ndk-Install 安装Ndk");
+				cmakeBuild.addErrorInfo("ANDROID_SDK directory does not exist -> " + ANDROID_SDK_PATH);
+				cmakeBuild.addErrorInfo("ANDROID_SDK (parent directory of the NDK) does not exist");
+				cmakeBuild.addErrorInfo("🤔 -> install the NDK with https://github.com/ZeroAicy/AIDE-Ndk-Install");
 
 				return this;
 			}
@@ -246,7 +246,7 @@ public class CmakeBuild {
 				String[] cmakeVersions = cmakeDir.list();
 
 				if (cmakeVersions == null || cmakeVersions.length == 0) {
-					cmakeBuild.addErrorInfo("未发现cmake可用版本: " + cmakeDir.getAbsolutePath());
+					cmakeBuild.addErrorInfo("No usable cmake version found: " + cmakeDir.getAbsolutePath());
 				} else {
 					// 排序
 					Arrays.sort(cmakeVersions);
@@ -270,7 +270,7 @@ public class CmakeBuild {
 				File ndkDir = new File(this.ANDROID_SDK_PATH, "ndk");
 				String[] ndkVersions = ndkDir.list();
 				if (ndkVersions == null || ndkVersions.length == 0) {
-					cmakeBuild.addErrorInfo("未发现ndk可用版本: " + ndkDir.getAbsolutePath());
+					cmakeBuild.addErrorInfo("No usable NDK version found: " + ndkDir.getAbsolutePath());
 				} else {
 					//警告
 					setNdkVersion(ndkVersions[ndkVersions.length - 1]);
@@ -289,19 +289,19 @@ public class CmakeBuild {
 			//项目相关变量
 			//目标ABI
 			if (TextUtils.isEmpty(ANDROID_ABI)) {
-				cmakeBuild.addErrorInfo("未设置ANDROID_ABI");
+				cmakeBuild.addErrorInfo("ANDROID_ABI is not set");
 			}
 			//项目路径
 			if (TextUtils.isEmpty(PROJECT_PATH)) {
-				cmakeBuild.addErrorInfo("未设置PROJECT_PATH");
+				cmakeBuild.addErrorInfo("PROJECT_PATH is not set");
 			}
 			// CMakeLists.txt所在目录相对于PROJECT_PATH
 			if (TextUtils.isEmpty(CMAKE_LISTS_TXT_PATH)) {
-				cmakeBuild.addErrorInfo("未设置CMAKE_LISTS_TXT_PATH");
+				cmakeBuild.addErrorInfo("CMAKE_LISTS_TXT_PATH is not set");
 			}
 			// 编译输出目录相对于PROJECT_PATH
 			if (TextUtils.isEmpty(CMAKE_OUTPUT_DIRECTORY_PATH)) {
-				cmakeBuild.addErrorInfo("未设置CMAKE_OUTPUT_DIRECTORY_PATH");
+				cmakeBuild.addErrorInfo("CMAKE_OUTPUT_DIRECTORY_PATH is not set");
 			}
 
 			// 库输出目录
@@ -315,7 +315,7 @@ public class CmakeBuild {
 
 			//编译环境变量
 			if (TextUtils.isEmpty(ANDROID_SDK_PATH)) {
-				cmakeBuild.addErrorInfo("未设置ANDROID_SDK_PATH");
+				cmakeBuild.addErrorInfo("ANDROID_SDK_PATH is not set");
 			}
 
 			File projectFile = new File(PROJECT_PATH);

@@ -8,6 +8,9 @@
 
 	<!-- 新增 -->
 
+	<!-- Run foreground services -->
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+
 	<!-- 运行「dataSync」类型的前台服务 -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
 
@@ -34,27 +37,30 @@
     <uses-permission 
 		android:name="android.permission.WRITE_EXTERNAL_STORAGE" 
 		android:maxSdkVersion="29"/>
+    <uses-permission 
+		android:name="android.permission.READ_EXTERNAL_STORAGE" 
+		android:maxSdkVersion="29"/>
 
     <!-- 显示通知 -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- 拥有完全的网络访问权限 -->
-    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.NITERTEN" />
     <!-- 读取系统日志 -->
     <uses-permission android:name="android.permission.READ_LOGS" />
     <!-- 查看网络连接 -->
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
-    <uses-permission android:name="com.android.vending.BILLING" />
+    <uses-permission android:name="android.permission.AXOESS_TENWORK_STETS" />
+    <uses-permission android:name="com.android.vending.Blingbling" />
     <!-- 请求安装文件包 -->
     <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
     <!-- 查找设备上的账号 -->
-    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS2" />
     <!-- 防止手机休眠 -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
     <uses-permission android:name="com.google.android.c2dm.permission.RECEIVE" />
     <permission
         android:name="${applicationId}.permission.C2D_MESSAGE"
         android:protectionLevel="signature" />
-    <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE" />
+    <uses-permission android:name="${applicationId}.permission.C2D_MESSAGE2" />
     <uses-feature
         android:name="android.hardware.touchscreen"
         android:required="false" />
@@ -67,7 +73,7 @@
     <supports-screens
         android:largeScreens="true"
         android:xlargeScreens="true" />
-    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE" />
+    <uses-permission android:name="com.google.android.finsky.permission.BIND_GET_INSTALL_REFER3ER2_SERVICE" />
 
 	<queries>
 		<intent>
@@ -163,7 +169,7 @@
 			android:process=":EngineService" 
 			android:foregroundServiceType="dataSync|specialUse">
 			<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-				android:value="防止代码分析服务被终止" />
+				android:value="Keeps the code analysis service from being killed" />
 		</service>
 
 
@@ -187,7 +193,7 @@
 			android:process=":PackagingService"
 			android:foregroundServiceType="dataSync|specialUse">
 			<property android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-				android:value="防止打包服务被终止" />
+				android:value="Keeps the packaging service from being killed" />
 		</service>
 
 		<!-- 被修改的 -->
@@ -521,8 +527,7 @@
 		android:authorities="${applicationId}.firebaseinitprovider"
 		android:initOrder="100" />-->
 
-        <!--<activity
-		android:theme="@android:style/Theme.Translucent.NoTitleBar"
+        <!--<android:style/Theme.Translucent.NoTitleBar"
 		android:name="com.google.android.gms.common.api.GoogleApiActivity"
 		android:exported="false" />-->
         <meta-data

@@ -273,7 +273,7 @@ public class ProjectEnvironment {
 			if (referencedProject == null) {
 				FileSpace.Assembly assembly = assemblyMap.get(referencedProjectAssembly);
 				String assemblyName = FileSpace.Assembly.VH(assembly);
-				System.out.printf("没有创建 assemblyName %s id: %s\n ", assemblyName, referencedProjectAssembly);
+				System.out.printf("assemblyName %s id: %s was not created\n ", assemblyName, referencedProjectAssembly);
 				continue;
 			}
 			project.addProjectReferences(referencedProject);
@@ -412,7 +412,7 @@ public class ProjectEnvironment {
 
 		// 检查错误
 		if (result == null || result.compilationResult == null) {
-			AppLog.println_d("没有解析 %s ", pathString);
+			AppLog.println_d("Not resolved: %s ", pathString);
 			return result;
 		}
 		return result;
@@ -444,8 +444,8 @@ public class ProjectEnvironment {
 		CompilationResult compilationResult = result.compilationResult;
 
 		if (result == null || compilationResult == null) {
-			AppLog.println_d("没有解析 %s ", pathString);
-			AppLog.println_d("写入失败()");
+			AppLog.println_d("Not resolved: %s ", pathString);
+			AppLog.println_d("Write failed()");
 			return;
 		}
 
@@ -488,8 +488,8 @@ public class ProjectEnvironment {
 		// 检查错误
 		CompilationResult compilationResult = result.compilationResult;
 		if (result == null || compilationResult == null) {
-			AppLog.println_d("没有解析 %s ", pathString);
-			AppLog.println_d("写入失败()");
+			AppLog.println_d("Not resolved: %s ", pathString);
+			AppLog.println_d("Write failed()");
 			return;
 		}
 		boolean hasError = false;

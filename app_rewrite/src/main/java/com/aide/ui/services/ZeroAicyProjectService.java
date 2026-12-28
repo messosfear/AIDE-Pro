@@ -59,7 +59,7 @@ public class ZeroAicyProjectService extends ProjectService {
 	public static ProjectService getSingleton() {
 		/*if (singleton == null) {
 		 singleton = new ZeroAicyProjectService();
-		 AppLog.d(TAG,  "替换ZeroAicyProjectService");
+		 AppLog.d(TAG,  "Replacing ZeroAicyProjectService");
 		 }*/
 		return new ZeroAicyProjectService();
 	}
@@ -561,7 +561,7 @@ public class ZeroAicyProjectService extends ProjectService {
 
 			}
 		};
-		String title = lastProjectDir == null ? "" : "切换项目中[请等待]...";
+		String title = lastProjectDir == null ? "" : "Switching project [please wait]...";
 		showProgressDialog(ServiceContainer.getMainActivity(), title, asynTask, onUiTask);
 
 	}
@@ -630,7 +630,7 @@ public class ZeroAicyProjectService extends ProjectService {
 				}
 			};
 			// 显示弹窗
-			showProgressDialog(ServiceContainer.getMainActivity(), "打开项目中[请等待]...", asynTask, onUiTask);
+			showProgressDialog(ServiceContainer.getMainActivity(), "Opening project [please wait]...", asynTask, onUiTask);
 		} catch (Throwable e) {
 			e.printStackTrace();
 		}

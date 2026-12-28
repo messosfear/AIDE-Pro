@@ -34,7 +34,7 @@ public class ZeroAicyShizukuProvider extends ShizukuProvider {
 
 	@Override
 	public Bundle call(String method, String arg, Bundle extras) {
-		AppLog.w(TAG, "call: Shizuku附加远程服务");
+		AppLog.w(TAG, "call: Shizuku attached remote service");
 		return super.call(method, arg, extras);
 	}
 	

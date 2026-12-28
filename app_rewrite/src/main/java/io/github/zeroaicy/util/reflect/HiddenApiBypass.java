@@ -56,7 +56,7 @@ public class HiddenApiBypass {
 			boolean hiddenApiExemptions = setHiddenApiExemptions("L");
 			// 验证一下
 			HiddenApiBypass.currentActivityThread = ReflectPie.onClass("android.app.ActivityThread").call("currentActivityThread").get();
-			System.err.println("解除反射限制测试 currentActivityThread " + currentActivityThread);
+			System.err.println("Hidden API bypass test currentActivityThread " + currentActivityThread);
 			
 			return hiddenApiExemptions;
 		}
@@ -119,7 +119,7 @@ public class HiddenApiBypass {
 			boolean hiddenApiExemptions = setHiddenApiExemptions("L");
 			// 验证一下
 			HiddenApiBypass.currentActivityThread = ReflectPie.onClass("android.app.ActivityThread").call("currentActivityThread").get();
-			System.err.println("解除反射限制测试 currentActivityThread " + currentActivityThread);
+			System.err.println("Hidden API bypass test currentActivityThread " + currentActivityThread);
 			
 			return hiddenApiExemptions;
 		}

@@ -596,7 +596,7 @@ public class ZeroAicyExternalGitService extends ExternalGitService {
 					
 					// 没有更新
 					if( everythingUpToDate ){
-						throw new Exception("Messages: Everything up-to-date [一切都是最新的] ");
+						throw new Exception("Messages: Everything up-to-date ");
 					}
 
 					// 保留SSH会话信息

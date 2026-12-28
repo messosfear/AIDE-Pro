@@ -78,7 +78,7 @@ public class KotlinCodeCompiler implements com.aide.codemodel.api.abstraction.Co
 		// 被依赖的assemblyId
 		int mainProjectAssemblyId = findMainProjectAssemblyId(default_Iterator, assemblyMap);
 		if (mainProjectAssemblyId < 0) {
-			AppLog.println_e("KotlinCodeCompiler找不到主项目");
+			AppLog.println_e("KotlinCodeCompiler: main project not found");
 			return;
 		}
 
@@ -142,7 +142,7 @@ public class KotlinCodeCompiler implements com.aide.codemodel.api.abstraction.Co
 			if (referencedSet.contains(assemblyId)) {
 				continue;
 			}
-			AppLog.println_d("主项目AssemblyId: %s", assemblyId);
+			AppLog.println_d("Main project AssemblyId: %s", assemblyId);
 
 			return assemblyId;
 		}

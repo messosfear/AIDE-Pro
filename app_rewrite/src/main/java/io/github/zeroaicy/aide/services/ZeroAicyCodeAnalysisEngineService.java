@@ -47,13 +47,13 @@ public class ZeroAicyCodeAnalysisEngineService extends CodeAnalysisEngineService
 
 			if (ZeroAicySetting.isEnableEnsureCapacity(false)) {
 				try {
-					AppLog.d(TAG, "启用扩容库");
+					AppLog.d(TAG, "Extended storage library enabled");
 					System.loadLibrary("EnsureCapacity");
 				} catch (Throwable e) {
 					AppLog.d("CompilationUnitDeclarationResolver2", "load EnsureCapacity", e);
 				}
 			} else {
-				AppLog.d(TAG, "未启用扩容库");
+				AppLog.d(TAG, "Extended storage library not enabled");
 			}
 		} catch (Throwable e) {
 			AppLog.d("CompilationUnitDeclarationResolver2", "isEnableEnsureCapacity", e);
@@ -135,8 +135,8 @@ public class ZeroAicyCodeAnalysisEngineService extends CodeAnalysisEngineService
 						ZeroAicyCodeAnalysisEngineService.channelId);
 				builder.setWhen(System.currentTimeMillis());
 				builder.setSmallIcon(android.R.drawable.stat_notify_more);
-				builder.setContentTitle("代码分析");
-				builder.setContentText("代码分析引擎活动中");
+				builder.setContentTitle("Code analysis");
+				builder.setContentText("Code analysis engine is running");
 				builder.setContentIntent(pendingIntent);
 				builder.setPriority(NotificationManager.IMPORTANCE_LOW);
 				this.notification = builder.build();

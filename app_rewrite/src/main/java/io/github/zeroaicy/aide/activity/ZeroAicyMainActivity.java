@@ -360,18 +360,18 @@ public class ZeroAicyMainActivity extends MainActivity {
 		}
 
 		if (XXPermissions.isGranted(this, android.Manifest.permission.MANAGE_EXTERNAL_STORAGE)) {
-			AppLog.d(TAG, "已授权管理所有文件权限");
+			AppLog.d(TAG, "All files access granted");
 			return;
 		}
 
 		// AppLog.println_e(Thread.currentThread().getStackTrace());
-		AppLog.d(TAG, "显示请求管理所有文件权限弹窗");
+		AppLog.d(TAG, "Showing the all files access request dialog");
 
 		String app_name = getString(R.string.app_name);
-		String message = new StringBuilder("为了访问您设备上的文件，您需要手动为").append(app_name).append("授予「所有文件访问」权限，点击确认后进入设置界面，选择「")
-				.append(app_name).append("」并开启授权。").toString();
+		String message = new StringBuilder("To access files on your device, you need to manually grant ").append(app_name).append(" the \"All files access\" permission. Tap OK to open Settings, select \"")
+				.append(app_name).append("\" and turn on access.").toString();
 
-		this.showRequestAlertDialog = new AlertDialog.Builder(ZeroAicyMainActivity.this).setTitle("授权请求")
+		this.showRequestAlertDialog = new AlertDialog.Builder(ZeroAicyMainActivity.this).setTitle("Permission request")
 				.setMessage(message).setPositiveButton(android.R.string.ok, new DialogInterface.OnClickListener() {
 					@Override
 					public void onClick(DialogInterface dialog, int which) {
@@ -415,7 +415,7 @@ public class ZeroAicyMainActivity extends MainActivity {
 			if (Build.VERSION.SDK_INT < Build.VERSION_CODES.R) {
 				boolean isGranted = super.isSelfPermission(permission);
 
-				AppLog.d(TAG, String.format("适配安卓11以下文件权限，申请: %s", isGranted));
+				AppLog.d(TAG, String.format("Storage permission below Android 11, granted: %s", isGranted));
 
 				return isGranted;
 			}
@@ -621,8 +621,8 @@ public class ZeroAicyMainActivity extends MainActivity {
 			itemNameMap.putAll(ZeroAicySetting.getCommands());
 		}
 		boolean isCN = getResources().getConfiguration().getLocales().get(0).equals(Locale.CHINA);
-		itemNameMap.put(isCN ? "此项目中打开终端" : "Open terminal in project", "terminal");
-		itemNameMap.put(isCN ? "打开终端" : "Open Terminal", "");
+		itemNameMap.put(isCN ? "Open terminal in project" : "Open terminal in project", "terminal");
+		itemNameMap.put(isCN ? "Open Terminal" : "Open Terminal", "");
 
 		PopupMenu popupMenu = new PopupMenu(this, findViewById(R.id.mainMenuRunGradle));
 		Menu menu = popupMenu.getMenu();
@@ -643,8 +643,8 @@ public class ZeroAicyMainActivity extends MainActivity {
 					}
 
 					if (launchIntentForPackage == null) {
-						com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "运行错误",
-								"AIDE-Termux未安装或找不到主Activity");
+						com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Run error",
+								"AIDE-Termux is not installed or its main activity was not found");
 						return true;
 					}
 					
@@ -686,8 +686,8 @@ public class ZeroAicyMainActivity extends MainActivity {
 						launchIntentForPackage.putExtra(work_dir_extra, gradleProjectRootDir.getAbsolutePath());
 
 						if (cmdline.startsWith("gradle") && !hasGradlew(currentAppHome)) {
-							com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "不是Gradle项目",
-									"请保证项目目录下GradleWrapper(Gradle包装器)");
+							com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Not a Gradle project",
+									"Make sure the project directory contains the Gradle wrapper");
 							return true;
 						}
 						// gradle 命令
@@ -829,7 +829,7 @@ public class ZeroAicyMainActivity extends MainActivity {
 				if (parent == null) {
 					continue;
 				}
-				AppLog.d("RepairBUG", "移除Parent->" + view);
+				AppLog.d("RepairBUG", "Removing parent -> " + view);
 				parent.removeView(view);
 
 			}

@@ -148,7 +148,7 @@ public class ZeroAicyExtensionInterface {
 			// 只在共存版生效
 			if (model != null && codeModels.get(0) instanceof JavaCodeModel) {
 				// 替换JavaCodeModel实现
-				AppLog.d("启用EclipseCompilerForJava");
+				AppLog.d("Enabling EclipseCompilerForJava");
 				codeModels.set(0, new JavaCodeModelPro(model));
 			}
 		}
@@ -279,7 +279,7 @@ public class ZeroAicyExtensionInterface {
 				IOUtils.close(gzipOutput);
 			}
 		} catch (Throwable e) {
-			AppLog.e("EngineSolutionProject", "压缩", e);
+			AppLog.e("EngineSolutionProject", "Compression", e);
 			// throw new Error(e);
 		}
 	}
@@ -744,7 +744,7 @@ public class ZeroAicyExtensionInterface {
 
 			if (fontCacheFile.exists()) {
 				try {
-					AppLog.d("getCustomizeEditorTypeface", "加载缓存字体");
+					AppLog.d("getCustomizeEditorTypeface", "Loading cached font");
 					return Typeface.createFromFile(fontCacheFile);
 				} catch (Throwable e) {
 					AppLog.e("ZeroAicyExtensionInterface", "getCustomizeEditorTypeface load cache font", e);
@@ -757,7 +757,7 @@ public class ZeroAicyExtensionInterface {
 			if (customizeEditorFontFile.exists()) {
 				Typeface customizeTypeface;
 				try {
-					AppLog.d("getCustomizeEditorTypeface", "加载自定义字体");
+					AppLog.d("getCustomizeEditorTypeface", "Loading custom font");
 					customizeTypeface = Typeface.createFromFile(customizeEditorFontFile);
 				} catch (Throwable e) {
 					customizeEditorFontFile.delete();

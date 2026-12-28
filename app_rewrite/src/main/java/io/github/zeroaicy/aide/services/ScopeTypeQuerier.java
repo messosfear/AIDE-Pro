@@ -188,7 +188,7 @@ public class ScopeTypeQuerier{
 					continue;
 				}
 				//不是依赖库跳过
-				throw new FileNotFoundException(libFilePath + "不存在\n依赖没有下载全，返回桌面，重新进入");				
+				throw new FileNotFoundException(libFilePath + " does not exist\nDependencies were not fully downloaded. Go back to the home screen and reopen the project");				
 			}
 
 			try{
@@ -198,7 +198,7 @@ public class ScopeTypeQuerier{
 			catch (IOException e){
 				// 坏的jar
 				libFile.delete();
-				throw new Error(libFilePath + "zip文件不完整或错误", e);
+				throw new Error(libFilePath + ": zip file is incomplete or corrupt", e);
 			}
 
 			String libFileNameLowerCase = fileName.toLowerCase();

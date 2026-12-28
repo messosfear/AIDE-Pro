@@ -40,11 +40,11 @@ public class InstalApkFromShizuku implements Runnable {
 						if (launchIntentForPackage != null) {
 							context.startActivity(launchIntentForPackage);
 						} else {
-							com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "运行错误", "应用程序已成功安装，但找不到主活动");					
+							com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Run error", "The app was installed, but its main activity was not found");					
 						}
 					} else {
 						//安装失败
-						com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "安装失败", instalApkError);
+						com.aide.common.MessageBox.BT(ServiceContainer.getMainActivity(), "Installation failed", instalApkError);
 					}
 				}
 			});

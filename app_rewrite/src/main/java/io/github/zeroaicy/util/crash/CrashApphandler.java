@@ -72,7 +72,7 @@ public class CrashApphandler extends CrashAppLog implements CrashAppLog.OnCrashL
 
     @Override
     public void sendCrashLogToServer(File folder, File file){
-		Log.e("*********", "文件夹:" + folder.getAbsolutePath() + " - " + file.getAbsolutePath() + "");
+		Log.e("*********", "Folder:" + folder.getAbsolutePath() + " - " + file.getAbsolutePath() + "");
     }
 	
 	@Override

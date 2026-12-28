@@ -70,21 +70,21 @@ public class ApiVersionInfo {
 
 
 		if (since > 0) {
-			sb.append(String.format("在 API %d 中添加", since));
+			sb.append(String.format("Added in API %d", since));
 		}
 
         if (deprecated > 1) {
             if (sb.length() > 0) {
                 sb.append(", ");
             }
-            sb.append(String.format("在 API %d 中弃用" , deprecated));
+            sb.append(String.format("Deprecated in API %d" , deprecated));
         }
 		
 		if (removed > 1) {
             if (sb.length() > 0) {
                 sb.append(", ");
             }
-            sb.append(String.format("在 API %d 中移除", removed));
+            sb.append(String.format("Removed in API %d", removed));
         }
         return sb.toString();
     }

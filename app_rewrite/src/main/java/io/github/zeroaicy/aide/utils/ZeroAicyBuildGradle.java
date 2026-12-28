@@ -51,7 +51,7 @@ public class ZeroAicyBuildGradle extends BuildGradle {
 	public static synchronized ZeroAicyBuildGradle getSingleton() {
 		if (singleton == null) {
 			singleton = new ZeroAicyBuildGradle(true);
-			AppLog.d(TAG, "替换gradle解析器");
+			AppLog.d(TAG, "Replacing the gradle parser");
 		}
 		return singleton;
 	}
