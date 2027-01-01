@@ -6,6 +6,8 @@ import com.aide.ui.ServiceContainer;
 import com.aide.ui.build.BuildService;
 import com.aide.ui.build.packagingservice.IExternalPackagingService;
 import java.lang.reflect.Field;
+import java.util.Collection;
+import java.util.concurrent.Future;
 
 public final class BuildCanceller {
 
@@ -17,7 +19,6 @@ public final class BuildCanceller {
         // The packaging service reports cancellation as a build error; suppress that
         // report until the next build resets the flag in the progress dialog.
         buildService.Ws(true);
-        cancelPackaging(buildService);
 
         try {
             buildService.QX();
@@ -42,21 +43,40 @@ public final class BuildCanceller {
         }
     }
 
-    private static void cancelPackaging(BuildService buildService) {
+    public static void cancelPackaging(Object currentBuildService) {
         try {
-            Object currentBuildService = getField(buildService, "DW");
-            if (currentBuildService == null) {
-                return;
-            }
             Object packagingWrapper = findPackagingWrapper(currentBuildService);
             if (packagingWrapper == null) {
                 return;
+            }
+            try {
+                Object pending = getField(packagingWrapper, "FH");
+                if (pending instanceof Collection) {
+                    ((Collection<?>) pending).clear();
+                }
+            } catch (Throwable ignored) {
             }
             Object packagingService = getField(packagingWrapper, "DW");
             if (packagingService instanceof IExternalPackagingService) {
                 ((IExternalPackagingService) packagingService).Hl();
             }
         } catch (Throwable ignored) {
+        }
+    }
+
+    public static void cancelAndroidTasks(Object service) {
+        cancelFuture(getField(service, "j6"), "curFutureTask");
+        cancelFuture(getField(service, "DW"), "DW");
+        cancelFuture(getField(service, "FH"), "DW");
+    }
+
+    private static void cancelFuture(Object target, String fieldName) {
+        if (target == null) {
+            return;
+        }
+        Object value = getField(target, fieldName);
+        if (value instanceof Future) {
+            ((Future<?>) value).cancel(true);
         }
     }
 

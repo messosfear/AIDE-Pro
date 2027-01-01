@@ -1,6 +1,7 @@
 package com.aide.ui.build;
 
 import com.aide.ui.build.android.AndroidProjectBuildService;
+import com.aide.ui.build.android.CancellableAndroidProjectBuildService;
 import com.aide.ui.build.java.JavaProjectBuildService;
 import com.aide.ui.build.javascript.JavaScriptBuildService;
 import com.aide.ui.build.nativeexecutable.NativeProjectBuildService;
@@ -24,7 +25,7 @@ public class BuildServiceCollect {
     public static NativeProjectBuildService nativeProjectBuildService;
 
     static {
-		androidProjectBuildService = new AndroidProjectBuildService();
+		androidProjectBuildService = new CancellableAndroidProjectBuildService();
 		javaProjectBuildService = new JavaProjectBuildService();
 		nativeProjectBuildService = new NativeProjectBuildService();
 		htmlCodeBuildService = new HtmlCodeBuildService();

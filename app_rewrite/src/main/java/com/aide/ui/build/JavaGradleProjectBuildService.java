@@ -16,6 +16,7 @@ import com.aide.ui.services.ErrorService;
 import com.aide.ui.services.ProjectService;
 import com.aide.ui.util.BuildGradle;
 import io.github.zeroaicy.aide.extend.ZeroAicyExtensionInterface;
+import io.github.zeroaicy.aide.ui.BuildCanceller;
 import java.io.File;
 import java.util.List;
 import java.util.Map;
@@ -70,6 +71,10 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 	public static class JavaProjectBuildService implements IBuildService, o8 {
 
+		private volatile boolean cancelled;
+
+		private volatile boolean packagingStarted;
+
 		private boolean isCompiling;
 
 		private String title;
@@ -86,7 +91,20 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 		public JavaProjectBuildService() {}
 
+		public void cancel() {
+			this.cancelled = true;
+			this.isCompiling = false;
+			this.title = null;
+			if (this.packagingStarted) {
+				this.packagingStarted = false;
+				BuildCanceller.cancelPackaging(this);
+			}
+		}
+
 		private void Mr() {
+			if (this.cancelled) {
+				return;
+			}
 			notifyProgress(null, 0, false);
 			if (this.buildRefresh) {
 				return;
@@ -114,6 +132,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void U2(String str) {
+			if (this.cancelled) {
+				return;
+			}
 			String Sf = JavaGradleProjectSupport.Sf(ServiceContainer.getProjectService().getCurrentAppHome(), this.isDebugAide);
 			MainActivity mainActivity = ServiceContainer.getMainActivity();
 			if (ServiceContainer.isTrainerMode()) {
@@ -128,6 +149,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void notifyProgress(String title, int progress, boolean isCompiling) {
+			if (this.cancelled) {
+				return;
+			}
 			this.title = title;
 			this.progress = progress;
 			this.v5 = 0;
@@ -137,7 +161,7 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void aM() {
-			if (this.title != null 
+			if (this.cancelled || this.title != null
 				|| ServiceContainer.DW().VH() 
 				|| ServiceContainer.DW().v5()) {
 				return;
@@ -146,6 +170,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void er() {
+			if (this.cancelled) {
+				return;
+			}
 			int sh = ServiceContainer.getErrorService().sh();
 			int cn = ServiceContainer.getErrorService().cn();
 			int i = 100;
@@ -157,6 +184,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 		}
 		private void lg() {
+			if (this.cancelled) {
+				return;
+			}
 			notifyProgress("Compiling...", 10, true);
 			String vJ = JavaGradleProjectSupport.getOutputPath(ServiceContainer.getProjectService().getCurrentAppHome(), this.isDebugAide);
 			if (!new File(vJ).exists() && !new File(vJ).mkdirs()) {
@@ -182,6 +212,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 		private void rN() {
 
+			if (this.cancelled) {
+				return;
+			}
 			String currentAppHome = ServiceContainer.getProjectService().getCurrentAppHome();
 			Map<String, List<String>> vy = ServiceContainer.getProjectService().vy(currentAppHome);
 
@@ -224,6 +257,10 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 			com.aide.ui.build.android.SigningService signingService = (SigningService)(Object)ServiceContainer.getSigningService();
 			signingService.Zo(userKeystore, signingConfig, j6);
 
+			if (this.cancelled) {
+				return;
+			}
+			this.packagingStarted = true;
 			this.packagingService.VH(
 				mainClassCacheDir, classFileRootDirs, sourceDirs, 
 				dependencyLibs, outDirPath, jardexPath,
@@ -236,6 +273,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void tp(String str) {
+			if (this.cancelled) {
+				return;
+			}
 			this.title = null;
 			ServiceContainer.getBuildService().j6(str);
 
@@ -272,6 +312,10 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 						ServiceContainer.aj(new Runnable(){
 								@Override
 								public void run() {
+									if (!packagingStarted) {
+										return;
+									}
+									packagingStarted = false;
 									tp(string);
 								}
 							});
@@ -282,6 +326,10 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 						ServiceContainer.aj(new Runnable(){
 								@Override
 								public void run() {
+									if (!packagingStarted) {
+										return;
+									}
+									packagingStarted = false;
 									tp("Packaging was interrupted!");
 								}
 							});
@@ -292,6 +340,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 						ServiceContainer.aj(new Runnable(){
 								@Override
 								public void run() {
+									if (!packagingStarted) {
+										return;
+									}
 									notifyProgress(string, p, false);
 								}
 							});
@@ -302,6 +353,10 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 						ServiceContainer.aj(new Runnable(){
 								@Override
 								public void run() {
+									if (!packagingStarted) {
+										return;
+									}
+									packagingStarted = false;
 									notifyProgress(null, 0, false);
 									aM();
 								}
@@ -314,6 +369,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		@Override
 		public void FH(boolean z) {
 
+			if (this.cancelled) {
+				return;
+			}
 			ErrorService errorService = ServiceContainer.getErrorService();
 			
 			if (errorService.a8(".java")) {
@@ -343,6 +401,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		public void Hw(String str) {
+			if (this.cancelled) {
+				return;
+			}
 			tp("Compilation failed: " + str);
 
 		}
@@ -355,6 +416,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 		public void buildProject(boolean buildRefresh, String variant) {
 
+			this.cancelled = false;
+			this.packagingStarted = false;
+			this.isCompiling = false;
 			ServiceContainer.getOpenFileService().KD(false, false);
 
 			ServiceContainer.getMainActivity().getAIDEEditorPager().Eq();
@@ -375,12 +439,19 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 		}
 
 		@Override
-		public void Zo() {}
+		public void Zo() {
+			cancel();
+		}
 
 		@Override
-		public void gn() {}
+		public void gn() {
+			cancel();
+		}
 
 		public void j3() {
+			if (this.cancelled) {
+				return;
+			}
 			ServiceContainer.getMainActivity().Gj();
 			aM();
 		}
@@ -392,6 +463,9 @@ public class JavaGradleProjectBuildService implements IBuildService, abcd.o8 {
 
 		@Override
 		public void startCompile() {
+			if (this.cancelled) {
+				return;
+			}
 			if (this.isCompiling) {
 				lg();
 			}
